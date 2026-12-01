@@ -4,7 +4,7 @@ Usage: python ci/mac_ios.py <out dir> <sim|device> <app name> <bundle id> <test 
   <out dir>  holds gen/ (lifted C) and expected.txt from the Windows job
   <test dir> holds host/m1_host.c and host/m1_ios_entry.c (tests/m1 or tests/m2 style)
 
-Uses Xcode's own clang (no WSL, no ld64.lld), so arm64 only.
+Uses Xcode's own clang (no WSL, no ld64.lld). The Simulator build follows X2_SIM_ARCH (arm64 or x86_64 on Intel Macs).
 """
 import os
 import shutil
@@ -22,7 +22,8 @@ IOS_MIN = "17.0"
 out, kind, app_name, bundle, test_dir = Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3], sys.argv[4], Path(sys.argv[5]).resolve()
 gen = out / "gen"
 sdk = "iphonesimulator" if kind == "sim" else "iphoneos"
-target = f"arm64-apple-ios{IOS_MIN}" + ("-simulator" if kind == "sim" else "")
+arch = os.environ.get("X2_SIM_ARCH", "arm64") if kind == "sim" else "arm64"
+target = f"{arch}-apple-ios{IOS_MIN}" + ("-simulator" if kind == "sim" else "")
 sysroot = subprocess.run(["xcrun", "--sdk", sdk, "--show-sdk-path"], capture_output=True, text=True, check=True).stdout.strip()
 clang = subprocess.run(["xcrun", "--sdk", sdk, "-f", "clang"], capture_output=True, text=True, check=True).stdout.strip()
 

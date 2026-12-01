@@ -46,8 +46,11 @@ jobs:
 
   ios:
     needs: lift
-    runs-on: macos-15
+    # Apple-chip Macs were too busy (jobs cancelled with no runner); Intel Macs build iPhone apps too.
+    runs-on: macos-15-intel
     timeout-minutes: 60
+    env:
+      X2_SIM_ARCH: x86_64
     strategy:
       fail-fast: false
       matrix:
