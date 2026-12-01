@@ -1,0 +1,365 @@
+diff --git a/runtime/recomp64_cpu/eh64.c b/runtime/recomp64_cpu/eh64.c
+index 408312d..a169316 100644
+--- a/runtime/recomp64_cpu/eh64.c
++++ b/runtime/recomp64_cpu/eh64.c
+@@ -24,7 +24,27 @@ extern void dispatch(CPU *c, uint64_t target);
+ extern int  es3_cs_depth_get(void);
+ extern void es3_cs_depth_set(int d);
+ 
+-static __declspec(thread) es3_ehframe_t *eh_top;
++#if defined(_MSC_VER)
++#define X2_TLS __declspec(thread)
++#else
++#define X2_TLS _Thread_local
++#endif
++
++static X2_TLS es3_ehframe_t *eh_top;
++
++/* x2ios: a catch funclet that is running. A throw from inside it (including a rethrow)
++ * unwinds out of the funclet into nothing - its return address is 0 - so the search
++ * continues from the parent frame as it was when the catch was entered, at the catch
++ * block's state (catchHigh), which only an enclosing try covers. */
++typedef struct eh_catchctx {
++    struct eh_catchctx *prev;
++    CPU cpu;
++    uint64_t pc;
++    uint64_t funclet;   /* the catch funclet that is running */
++    int state;
++} eh_catchctx_t;
++
++static X2_TLS eh_catchctx_t *ctx_top;
+ 
+ void es3_eh_push(es3_ehframe_t *f, uint64_t func, jmp_buf *jb)
+ {
+@@ -33,6 +53,7 @@ void es3_eh_push(es3_ehframe_t *f, uint64_t func, jmp_buf *jb)
+     f->func = func;
+     f->resume = 0;
+     f->cs_depth = es3_cs_depth_get();
++    f->ctx = ctx_top;
+     eh_top = f;
+ }
+ 
+@@ -200,8 +221,15 @@ static int unwind_one(CPU *c, uint64_t *pc, uint64_t *establisher)
+                 if (apply)
+                     *gpr(c, info) = rd64(frame_base + ru32(codes + (i + 1) * 2));
+                 break;
+-            case 8: slots = 2; break;                   /* SAVE_XMM128 */
+-            case 9: slots = 3; break;                   /* SAVE_XMM128_FAR */
++            case 8:                                     /* SAVE_XMM128 */
++                slots = 2;
++                if (apply)
++                    rd128(frame_base + (uint64_t)ru16(codes + (i + 1) * 2) * 16, &c->xmm[info]);
++                break;
++            case 9:                                     /* SAVE_XMM128_FAR */
++                slots = 3;
++                if (apply) rd128(frame_base + ru32(codes + (i + 1) * 2), &c->xmm[info]);
++                break;
+             default: break;                             /* PUSH_MACHFRAME */
+             }
+             i += slots;
+@@ -239,7 +267,9 @@ static int funcinfo_at(uint32_t unwind, funcinfo_t *fi)
+ 
+     if (!unwind) return 0;
+     ver_flags = *img(unwind);
+-    if (!(ver_flags & 0x08)) return 0;                  /* no UNW_FLAG_EHANDLER */
++    /* x2ios: UHANDLER too - a function with destructors but no try has only the
++     * unwind handler, and its unwind map is exactly what has to run. */
++    if (!(ver_flags & 0x18)) return 0;                  /* no UNW_FLAG_EHANDLER / UHANDLER */
+     ncodes = *img(unwind + 2);
+     hd = unwind + 4 + (((uint32_t)ncodes + 1) & ~1u) * 2;
+     rva = ru32(hd + 4);                                 /* language-specific data */
+@@ -290,109 +320,193 @@ static int catch_matches(uint32_t catch_td, uint32_t ti, uint32_t *size)
+     return 0;
+ }
+ 
+-/* ---- the throw ------------------------------------------------------------ */
++/* ---- the throw ------------------------------------------------------------
++ * x2ios: two phases, as on Windows. The search runs on a copy of the guest state
++ * and changes nothing; only once a frame is known to catch are the frames below
++ * it unwound for real - their unwind-map actions (destructors) run - followed by
++ * the catching frame down to the try block, and then the catch funclet. */
++typedef struct {
++    uint32_t handler, obj_off, obj_size, adjectives;
++    int try_lo, catch_high;
++} eh_hit_t;
++
++static int find_catch(const funcinfo_t *fi, int st, uint32_t ti, eh_hit_t *h)
++{
++    int t, best_low = -1, found = 0;
++    for (t = 0; t < fi->n_try; t++) {
++        int32_t lo = ri32(fi->try_map + 20 * t);
++        int32_t hi = ri32(fi->try_map + 20 * t + 4);
++        int32_t ch = ri32(fi->try_map + 20 * t + 8);
++        int32_t nc = ri32(fi->try_map + 20 * t + 12);
++        uint32_t ha = (uint32_t)ri32(fi->try_map + 20 * t + 16);
++        int k;
++        if (st < lo || st > hi || lo <= best_low) continue;
++        for (k = 0; k < nc; k++) {
++            uint32_t td = (uint32_t)ri32(ha + 20 * k + 4);
++            uint32_t sz = 8;
++            if (!catch_matches(td, ti, &sz)) continue;
++            best_low = lo;
++            h->adjectives = ru32(ha + 20 * k);
++            h->handler = (uint32_t)ri32(ha + 20 * k + 12);
++            h->obj_off = (uint32_t)ri32(ha + 20 * k + 8);
++            h->obj_size = sz;
++            h->try_lo = lo;
++            h->catch_high = ch;
++            found = 1;
++            break;
++        }
++    }
++    return found;
++}
++
++/* Run the unwind-map actions from state `from` down to (not including) `to`.
++ * Actions are guest funclets that reach the frame's locals through rdx. */
++static void run_unwind(CPU *c, const funcinfo_t *fi, int from, int to,
++                       uint64_t establisher, uint64_t fsp)
++{
++    CPU save = *c;
++    int st = from, guard = 0;
++    while (st > to && st >= 0 && st < fi->max_state && guard++ < 4096) {
++        int32_t next = ri32(fi->unwind_map + 8 * st);
++        uint32_t action = (uint32_t)ri32(fi->unwind_map + 8 * st + 4);
++        if (action) {
++            if (g_eh_trace)
++                fprintf(stderr, "[eh]   unwind state %d action %#llx frame %#llx\n", st,
++                        (unsigned long long)(es3_eh_image_base + action),
++                        (unsigned long long)establisher);
++            c->rcx = 0;
++            c->rdx = establisher;
++            c->rsp = fsp;
++            push64(c, 0);
++            dispatch(c, es3_eh_image_base + action);
++            *c = save;
++        }
++        st = next;
++    }
++    *c = save;
++}
++
++/* Walk guest frames from *ppc. Stops at the first frame that catches and leaves
++ * c describing it; with `exec`, frames passed on the way are unwound for real. */
++static int eh_search(CPU *c, uint64_t *ppc, uint32_t ti, int exec, uint64_t fsp,
++                     eh_hit_t *h, uint64_t *pest, uint64_t *pfn, int *pst)
++{
++    uint64_t pc = *ppc, establisher = 0;
++    int forced = -2, depth;
++    eh_catchctx_t *ctx = ctx_top;
++
++    for (depth = 0; depth < 512 && pc; depth++) {
++        uint32_t rva = (uint32_t)(pc - es3_eh_image_base);
++        rfunc_t *rf = pdata_find(rva);
++        funcinfo_t fi;
++
++        if (g_eh_trace)
++            fprintf(stderr, "[eh]   %s frame %2d pc %#llx fn %#llx\n", exec ? "unwind" : "search",
++                    depth, (unsigned long long)pc,
++                    (unsigned long long)(rf ? es3_eh_image_base + rf->begin : 0));
++        /* The running catch funclet shares its parent's FuncInfo, but it is not a
++         * frame of its own as far as catching goes: step out of it into the parent.
++         * (Destructors of locals inside the catch block are not run - limitation.) */
++        int in_funclet = ctx && rf && es3_eh_image_base + rf->begin == ctx->funclet;
++        if (rf && !in_funclet && funcinfo_at(rf->unwind, &fi)) {
++            int st = forced != -2 ? forced : state_at(&fi, rva - 1);
++            establisher = frame_establisher(c, rf);
++            if (find_catch(&fi, st, ti, h)) {
++                *ppc = pc;
++                *pest = establisher;
++                *pfn = es3_eh_image_base + rf->begin;
++                *pst = st;
++                if (exec) run_unwind(c, &fi, st, h->try_lo, establisher, fsp);
++                return 1;
++            }
++            if (exec) run_unwind(c, &fi, st, -1, establisher, fsp);
++        }
++        forced = -2;
++        if (!unwind_one(c, &pc, &establisher)) {
++            if (!ctx) break;
++            /* out of a catch funclet: carry on in its parent */
++            *c = ctx->cpu;
++            pc = ctx->pc;
++            forced = ctx->state;
++            ctx = ctx->prev;
++        }
++    }
++    return 0;
++}
++
+ int es3_eh_throw(CPU *c, uint64_t ret_pc, uint64_t obj, uint64_t throw_info)
+ {
+-    uint64_t pc = ret_pc, establisher = 0;
+     uint32_t ti;
+-    int depth;
++    uint64_t pc, establisher, fn, fsp, cont;
++    eh_hit_t h;
++    int st;
++    CPU probe;
++    es3_ehframe_t *f;
++    eh_catchctx_t cx;
+ 
+     if (!obj || !throw_info || !ret_pc) return 0;
+     eh_init();
+     if (!pdata) return 0;
+     ti = (uint32_t)(throw_info - es3_eh_image_base);
++    /* Funclets run below everything that is live: the thrown object sits in the
++     * thrower's frame, which is the deepest guest frame there is. */
++    fsp = (c->rsp - 0x400) & ~(uint64_t)15;
+     if (g_eh_trace)
+         fprintf(stderr, "[eh] throw obj %#llx ti %#llx from %#llx, rsp %#llx\n",
+                 (unsigned long long)obj, (unsigned long long)throw_info,
+                 (unsigned long long)ret_pc, (unsigned long long)c->rsp);
+ 
+-    for (depth = 0; depth < 512 && pc; depth++) {
+-        uint32_t rva = (uint32_t)(pc - es3_eh_image_base);
+-        rfunc_t *rf = pdata_find(rva);
+-        funcinfo_t fi;
++    probe = *c;
++    pc = ret_pc;
++    if (!eh_search(&probe, &pc, ti, 0, fsp, &h, &establisher, &fn, &st)) {
++        if (g_eh_trace) fprintf(stderr, "[eh] no guest frame caught the throw\n");
++        return 0;
++    }
++    for (f = eh_top; f; f = f->prev)
++        if (f->func == fn) break;
++    if (!f) {
++        fprintf(stderr, "[eh] %#llx catches at state %d but has no landing pad - not lifted with EH?\n",
++                (unsigned long long)fn, st);
++        return 0;
++    }
+ 
+-        if (g_eh_trace)
+-            fprintf(stderr, "[eh]   frame %2d pc %#llx fn %#llx %s\n", depth,
+-                    (unsigned long long)pc,
+-                    (unsigned long long)(rf ? es3_eh_image_base + rf->begin : 0),
+-                    rf ? (funcinfo_at(rf->unwind, &fi) ? "C++ EH" : "-")
+-                       : "no pdata");
+-
+-        if (rf && funcinfo_at(rf->unwind, &fi)) {
+-            uint64_t fn = es3_eh_image_base + rf->begin;
+-            establisher = frame_establisher(c, rf);
+-            /* Every pc here is a RETURN address, and a return address can fall
+-             * into the next state's range. */
+-            int st = state_at(&fi, rva - 1);
+-            int t, best_low = -1, found = 0;
+-            uint32_t handler = 0, obj_off = 0, obj_size = 8;
+-
+-            for (t = 0; t < fi.n_try; t++) {
+-                int32_t lo = ri32(fi.try_map + 20 * t);
+-                int32_t hi = ri32(fi.try_map + 20 * t + 4);
+-                int32_t nc = ri32(fi.try_map + 20 * t + 12);
+-                uint32_t ha = (uint32_t)ri32(fi.try_map + 20 * t + 16);
+-                int k;
+-                if (st < lo || st > hi || lo <= best_low) continue;
+-                for (k = 0; k < nc; k++) {
+-                    uint32_t td = (uint32_t)ri32(ha + 20 * k + 4);
+-                    uint32_t sz = 8;
+-                    if (!catch_matches(td, ti, &sz)) continue;
+-                    best_low = lo;
+-                    handler = (uint32_t)ri32(ha + 20 * k + 12);
+-                    obj_off = (uint32_t)ri32(ha + 20 * k + 8);
+-                    obj_size = sz;
+-                    found = 1;
+-                    break;
+-                }
+-            }
+-            if (found) {
+-                es3_ehframe_t *f;
+-                uint64_t cont;
+-
+-                for (f = eh_top; f; f = f->prev)
+-                    if (f->func == fn) break;
+-                if (!f) {
+-                    fprintf(stderr, "[eh] %#llx catches at state %d but has no "
+-                            "landing pad - not lifted with EH?\n",
+-                            (unsigned long long)fn, st);
+-                    return 0;
+-                }
+-                if (g_eh_trace)
+-                    fprintf(stderr, "[eh] entering funclet %#llx frame %#llx "
+-                            "catchobj +%#x size %u\n",
+-                            (unsigned long long)(es3_eh_image_base + handler),
+-                            (unsigned long long)establisher, obj_off, obj_size);
+-                /* The catch parameter is a local of the catching frame. */
+-                if (obj_off)
+-                    memcpy((void *)(establisher + obj_off), (void *)obj,
+-                           obj_size < 64 ? obj_size : 64);
+-                /* The catch funclet is guest code: it reaches the parent's
+-                 * locals through rdx and returns where to continue in rax. */
+-                c->rdx = establisher;
+-                c->rcx = 0;
+-                c->rsp = (establisher - 0x200) & ~(uint64_t)15;
+-                push64(c, 0);
+-                dispatch(c, es3_eh_image_base + handler);
+-                cont = c->rax;
+-                c->rsp = establisher;
+-                if (g_eh_trace)
+-                    fprintf(stderr, "[eh] caught in %#llx (state %d, funclet "
+-                            "%#llx, frame %#llx), resuming at %#llx\n",
+-                            (unsigned long long)fn, st,
+-                            (unsigned long long)(es3_eh_image_base + handler),
+-                            (unsigned long long)establisher,
+-                            (unsigned long long)cont);
+-                f->resume = cont;
+-                c->rip = cont;
+-                es3_cs_depth_set(f->cs_depth);
+-                eh_top = f;
+-                longjmp(*f->jb, 1);
+-            }
+-        }
+-        if (!unwind_one(c, &pc, &establisher)) break;
++    pc = ret_pc;
++    eh_search(c, &pc, ti, 1, fsp, &h, &establisher, &fn, &st);
++
++    /* The catch parameter is a local of the catching frame: a reference gets the
++     * object's address, a value gets a copy (no copy constructor is run). */
++    if (h.obj_off) {
++        if (h.adjectives & 0x8)
++            memcpy((void *)(uintptr_t)(establisher + h.obj_off), &obj, 8);
++        else
++            memcpy((void *)(uintptr_t)(establisher + h.obj_off), (void *)(uintptr_t)obj,
++                   h.obj_size < 256 ? h.obj_size : 256);
+     }
+     if (g_eh_trace)
+-        fprintf(stderr, "[eh] no guest frame caught the throw\n");
+-    return 0;
++        fprintf(stderr, "[eh] catch in %#llx state %d funclet %#llx frame %#llx\n",
++                (unsigned long long)fn, st, (unsigned long long)(es3_eh_image_base + h.handler),
++                (unsigned long long)establisher);
++
++    cx.prev = ctx_top;
++    cx.cpu = *c;
++    cx.pc = pc;
++    cx.state = h.catch_high;
++    cx.funclet = es3_eh_image_base + h.handler;
++    ctx_top = &cx;
++    c->rdx = establisher;
++    c->rcx = 0;
++    c->rsp = fsp;
++    push64(c, 0);
++    dispatch(c, es3_eh_image_base + h.handler);
++    cont = c->rax;
++    ctx_top = cx.prev;
++
++    *c = cx.cpu;
++    c->rsp = establisher;
++    c->rip = cont;
++    f->resume = cont;
++    es3_cs_depth_set(f->cs_depth);
++    eh_top = f;
++    ctx_top = (eh_catchctx_t *)f->ctx;
++    longjmp(*f->jb, 1);
+ }
+diff --git a/runtime/recomp64_cpu/eh64.h b/runtime/recomp64_cpu/eh64.h
+index 7c52e75..b99b010 100644
+--- a/runtime/recomp64_cpu/eh64.h
++++ b/runtime/recomp64_cpu/eh64.h
+@@ -44,6 +44,7 @@ typedef struct es3_ehframe {
+     uint64_t         func;      /* guest VA of the function this frame runs */
+     uint64_t         resume;    /* guest VA to continue at, set on a catch */
+     int              cs_depth;  /* shadow call stack depth at entry */
++    void            *ctx;       /* x2ios: catch context active when this frame was entered */
+ } es3_ehframe_t;
+ 
+ void es3_eh_push(es3_ehframe_t *f, uint64_t func, jmp_buf *jb);

@@ -1,0 +1,40 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "host-windows",
+      "displayName": "Windows x86-64 host (clang-cl, differential-test oracle)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/host-windows",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_C_COMPILER": "clang-cl"
+      },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "ios-arm64e",
+      "displayName": "iOS arm64e (cross-compiled in WSL)",
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/build/ios-arm64e",
+      "toolchainFile": "${sourceDir}/cmake/toolchains/ios-arm64e.cmake",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "X2_IOS_ARCH": "arm64e" },
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" }
+    },
+    {
+      "name": "ios-arm64",
+      "inherits": "ios-arm64e",
+      "displayName": "iOS arm64 (fallback slice)",
+      "binaryDir": "${sourceDir}/build/ios-arm64",
+      "cacheVariables": { "X2_IOS_ARCH": "arm64" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "host-windows", "configurePreset": "host-windows" },
+    { "name": "ios-arm64e", "configurePreset": "ios-arm64e" },
+    { "name": "ios-arm64", "configurePreset": "ios-arm64" }
+  ],
+  "testPresets": [
+    { "name": "host-windows", "configurePreset": "host-windows", "output": { "outputOnFailure": true } }
+  ]
+}

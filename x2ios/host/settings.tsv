@@ -1,0 +1,17 @@
+# Player-facing settings the iOS shell shows before the game starts (host/ios/x2_launcher.m).
+# tools/shell_settings.py writes one app's list (x2/launcher.json in the IPA) from this table plus the
+# game profile's [shell] table, which can override defaults and add rows of its own. Each row sets an
+# environment variable the host or runtime reads at start; a variable Documents/x2_env.txt sets is shown
+# but not changed. Diagnostic switches stay environment-only and are not listed here.
+# Columns, separated by tabs:
+#   variable  the environment variable
+#   kind      toggle (values on/off), choice (values value=label,value=label,...), range (values low:high:step)
+#   values    see kind
+#   default   the tested default (a profile's [shell.defaults] can replace it)
+#   section   heading on the settings screen: Display, Controls or Performance; rows keep table order within a section
+#   label     the row's name
+#   note      the line under it (may be -)
+X2_PERF_OVERLAY	choice	0=Off,fps=Frame rate,1=Detailed	fps	Display	Performance overlay	Frame rate and frame times; Detailed adds CPU, GPU and memory
+X2_STATUS_BAR	toggle	1/0	0	Display	Show status bar	-
+X2_VIRTUAL_PAD	choice	1=On-screen buttons,gc=System virtual controller,0=Off	1	Controls	Touch controls	Hidden while a controller is connected
+X2_AUDIO_BACKEND	toggle	coreaudio/none	coreaudio	Performance	Sound	-

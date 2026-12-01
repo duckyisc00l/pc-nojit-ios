@@ -1,0 +1,126 @@
+# Verified 2026-10-30. status: unverified | exists | cloned | built | evaluated
+# commit is the default branch HEAD on the day of verification; "claim" = what the upstream README says, not reproduced locally.
+
+[pcrecomp]
+url = "https://github.com/sp00nznet/pcrecomp"
+license = "MIT"
+commit = "fe84c6ba7af24947fea945ac4b6dd59968dd3ec7"
+status = "evaluated"   # build/upstream/pcrecomp; difftest64 has run locally on Sekiro's instructions, see docs/failures/2026-10-30-pcrecomp-difftest64.md
+role = "x86-64 -> C lifter, PE analysis, guest C++ exceptions (eh64)"
+patches = "upstream/patches/pcrecomp/ (bswap/popcnt/sqrtpd, packed compares, portable gs/cpuid); python tools/upstream_sync.py pcrecomp"
+notes = "64-bit: mostly SSE2, x87/MMX emit RECOMP_TODO, no AVX; the function catalog depends on IDA; Win64 imports are forwarded to real Windows (64-bit output cannot run off Windows)"
+
+[systemes3recomp]
+url = "https://github.com/sp00nznet/systemes3recomp"
+license = "MIT"
+commit = "fc120d678d1ef6f967a3ba61fa1d2288cb13a20c"
+status = "exists"
+role = "the project pcrecomp's 64-bit path comes from; a reference for scale"
+
+[nfsu2recomp]
+url = "https://github.com/TalhaMudo/NFSU2Recomp"
+license = "proprietary: personal non-commercial; redistribution/derivatives need permission"
+commit = "6f109bcafb51a02f8be895c7ff27f7e048cbe555"
+status = "exists"
+role = "a precedent of full x86-32 -> C -> arm64 macOS AOT (claims 23,278 functions, 137 MB of C, a 35 MB Mach-O, 119 fps)"
+notes = "may only be read; code must not be copied into this repository"
+
+[madeira]
+url = "https://github.com/willfaust/Madeira"
+license = "GPL-3.0-or-later + Madeira Converter Exception"
+commit = "c2c1b03a9e36ef986c980b9eae3c14d05a372db1"
+status = "exists"
+role = "JIT route for comparison: FEX + Wine (ARM64EC) + DXMT, single-process iOS"
+notes = "issues #56/#148/#387: DSR rewrites its own .text every frame, which FEX handles as SMC; DS3 combat 16-20 fps (iPhone Air), claimed"
+
+[playport]
+url = "https://github.com/playportdev/playport"
+license = "GPL-3.0-or-later + exception"
+commit = "a124f2763f77977f6b37e7c9b2de163d12a8aaed"
+status = "exists"
+role = "JIT route for comparison; sideloading experience with Increased Memory Limit; compatibility list of 49 titles (no FromSoftware titles)"
+
+[theft4]
+url = "https://github.com/KoreanSeats1/Theft4"
+license = "GPL-3.0"
+commit = "88115fefad59cfcb62d17c0c9548a7a900c01a23"
+status = "exists"
+role = "PowerPC (Xbox 360) -> C++ -> signed AOT, running on an M5 iPad (claimed); reference for the iOS host / Metal / offline shaders"
+
+[dxmt]
+url = "https://github.com/3Shain/dxmt"
+license = "other (upstream MIT per Madeira; to confirm)"
+commit = "3b252590cb0290e36fca6f088b5255b871d2d95a"
+status = "exists"
+role = "D3D10/11 -> Metal (upstream targets macOS/Wine)"
+
+[fex]
+url = "https://github.com/FEX-Emu/FEX"
+license = "MIT"
+commit = "d321f49fb5551b7e7ad0e09eee73940bf236e370"
+status = "exists"
+role = "x86 semantics reference; upstream does not accept AI-generated contributions"
+
+[remill]
+url = "https://github.com/lifting-bits/remill"
+license = "Apache-2.0"
+commit = "56918a8c2554088e93389e97d292f4035286506c"
+status = "exists"
+role = "instruction semantics -> LLVM IR; a second route / semantic checking"
+
+[mcsema]
+url = "https://github.com/lifting-bits/mcsema"
+license = "AGPL-3.0"
+commit = "26368053f761be05dab708bc28fb97090c64b2be"
+status = "exists"
+notes = "archived since 2022, unmaintained; not used as a dependency"
+
+[ddisasm]
+url = "https://github.com/GrammaTech/ddisasm"
+license = "AGPL-3.0"
+commit = "018504ea08a9372d5c10cf030421ee58cc486f47"
+status = "exists"
+notes = "AGPL: used only as an external tool for cross-checking, never linked into products"
+
+[paper_elevator]
+url = "https://arxiv.org/abs/2605.08419"
+title = "Deterministic Fully-Static Whole-Binary Translation without Heuristics (Elevator)"
+authors = "Hongyu Chen, James McGowan, Michael Franz"
+status = "exists"
+notes = "x86-64 -> AArch64, fully static with no runtime component; every interpretation of every byte is translated, at the cost of much larger code; SPECint 2006 performance about equal to QEMU user JIT"
+
+[paper_no_bit_left_behind]
+url = "https://arxiv.org/abs/2609.16423"
+title = "No Bit Left Behind: Using Brute-Force Lifting to Achieve Fully Static Binary Recompilation"
+authors = "Tianjiao Huang, Po-An Chen, Nick Baron, Michael Franz"
+status = "exists"
+notes = "treats every byte offset as a potential jump target to build a superset CFG; computed jumps become dispatch table lookups; x86-64 -> LLVM IR -> AArch64"
+
+
+# pcrecomp patches: upstream/patches/pcrecomp/ (being rebuilt, replayed from transcripts)
+# 0001 instruction gaps and portable gs/cpuid; 0002 eh64 two-phase unwind; 0003 FH3 destructor funclets;
+# 0004 lock atomics; 0005 pmuludq/pmulhuw; 0006 rdtsc; 0007 ordered memory;
+# 0008 rcl/rcr; 0009 128/64 div/idiv.
+
+[dxbc-spirv]
+url = "https://github.com/doitsujin/dxbc-spirv"
+license = "MIT"
+commit = "76236b827e95381aa1b37bccfb31642896c427f8"
+status = "unverified"
+role = "DXBC -> SPIR-V offline compiler (kept as a candidate until vkd3d-shader is confirmed as the SPIR-V replacement)"
+notes = "the pinned upstream recorded in the rebuilt shader_build.py/shader_convert.cpp; all 9,670 Sekiro DXBC shaders have been converted locally with vkd3d-compiler; not linked into products for now"
+
+[spirv-cross]
+url = "https://github.com/KhronosGroup/SPIRV-Cross"
+license = "Apache-2.0"
+commit = "57e4efcc84112abcd426dc5ec248b5339bee04f2"
+status = "unverified"
+role = "SPIR-V -> MSL offline conversion; the ABI 2 interface metadata comes from its reflection and MSL declarations"
+notes = "upstream commit recorded in the rebuilt draft; release 2021.01 is used for now to validate the corpus; native texture_buffer needs a build from source"
+
+[box64]
+url = "https://github.com/ptitSeb/box64"
+license = "MIT"
+commit = "b71b00322ec41fa49ea0c2e0a466424433622ca4"
+status = "evaluating"
+role = "candidate for Sekiro's interpreter fallback: the x86-64 interpreter in src/emu (x64run*, x64primop, x87emu; about 23k lines of C covering SSE-AVX2); only the interpreter core is compiled, Box64's process context, ELF loading, signals, memory allocation and bridge are replaced with our adapter headers; its dynamic recompiler (JIT) is not used"

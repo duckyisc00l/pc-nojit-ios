@@ -1,0 +1,45 @@
+# The Witness, PC version. Each game's constants, module list and overrides live only in its own profile.
+name = "witness"
+guest = "win64"
+rom_dir = "C:/Program Files (x86)/Steam/steamapps/common/The Witness"   # Steam install directory (appid 210970), used read-only
+main_module = "witness64_d3d11.exe"
+modules = ["witness64_d3d11.exe", "bink2w64.dll", "steam_api64.dll", "openvr_api.dll", "AnselSDK64.dll", "amd_ags_x64.dll"]
+data = ["data-pc.zip"]
+aot_modules = ["AnselSDK64.dll", "bink2w64.dll"]   # modules whose ranges overlap are rebased at build time (x2build.place_modules)
+
+[[build]]
+module = "witness64_d3d11.exe"
+pdb_guid = "8DF47891EADF4AD4A15AF97294FC999C"
+pdb_age = 1
+timestamp = 0x5c48cf09
+size = 6864896
+sha256 = "8d672d444df6a6df7130f25a517bdab1af92731fe2138dc5b324d519561d55a5"
+compiler = "VS2013 (final_witness64_d3d11.pdb)"
+source = "Steam install directory (appid 210970)"
+
+[[build]]
+module = "AnselSDK64.dll"
+pdb_guid = "544E13E176134D37A27505C9361246E5"
+pdb_age = 1
+timestamp = 0x578fb6f3
+size = 107008
+sha256 = "3b0677ae1e01fc17645c903c8322497785768145abbe3758364299fdaa8aff15"
+
+[[build]]
+module = "bink2w64.dll"
+pdb_guid = "E3E0683344A147A7B473231367673892"
+pdb_age = 1
+timestamp = 0x57cf9c75
+size = 372224
+sha256 = "f89d176637e4040ca568a2b0c57223f1e7e337ec05651e306e15041d0e8205d8"
+
+[observed]  # read-only scan 2026-10-30, measured
+image_base = 0x140000000
+relocs_stripped = true
+entry_rva = 0x425d1c
+pdata_entries = 23368
+instructions = 1179742
+crt = "static (/MT)"
+eh = "FH3"
+shaders = "precompiled DXBC in data-pc.zip:shaders_0.pkg (2025 blobs)"
+avx_region = [0x419270, 0x42b240]   # the CRT's FMA3/AVX dispatch implementation

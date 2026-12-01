@@ -1,0 +1,43 @@
+diff --git a/tools/lift/generate64.py b/tools/lift/generate64.py
+index dae767a..8a79730 100644
+--- a/tools/lift/generate64.py
++++ b/tools/lift/generate64.py
+@@ -385,19 +385,11 @@ def eh_tables(data, base, secs):
+             # try has only the unwind handler, and its FH4 map is still there.
+             if not (ver_flags & 0x18):
+                 break
+-            if not (ver_flags & 0x08):
+-                fi = u32(tail + 4)
+-                fo = rva_to_off(secs, fi) if fi else None
+-                if fo is not None and struct.unpack_from('<I', data, fo)[0] & 0xfffffff0 != 0x19930520:
+-                    handlers.update(_fh4_targets(data, secs, fo, base, begin))
+-                break
+             fi = u32(tail + 4)
+-            if not fi:
+-                break
+-            fo = rva_to_off(secs, fi)
++            fo = rva_to_off(secs, fi) if fi else None
+             if fo is None:
+                 break
+-            magic, _max, _um, ntry, trymap = struct.unpack_from('<IiiiI', data, fo)
++            magic, max_state, umap, ntry, trymap = struct.unpack_from('<IiiiI', data, fo)
+             # 0x1993052x is MSVC's; any other personality routine keeps its own
+             # shape behind that pointer and is not ours to read.
+             if magic & 0xfffffff0 != 0x19930520:
+@@ -406,6 +398,16 @@ def eh_tables(data, base, secs):
+                 # ponytail: FH4 landing pads when a lifted module needs one.
+                 handlers.update(_fh4_targets(data, secs, fo, base, begin))
+                 break
++            # x2ios: FH3 unwind-map actions are destructor funclets the runtime
++            # runs while unwinding; nothing calls them either.
++            mo = rva_to_off(secs, umap) if umap else None
++            if mo is not None and 0 < max_state <= 65536:
++                for st in range(max_state):
++                    act = struct.unpack_from('<i', data, mo + 8 * st + 4)[0]
++                    if act:
++                        handlers.add(base + act)
++            if not (ver_flags & 0x08):
++                break
+             starts.add(base + begin)
+             to = rva_to_off(secs, trymap)
+             if to is None or ntry <= 0 or ntry > 4096:

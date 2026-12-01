@@ -1,0 +1,12 @@
+[project]
+name = "x2rc"
+version = "0.0.1"
+description = "x2ios offline recompiler: x86/x86-64 -> C/LLVM -> arm64e"
+requires-python = ">=3.13"
+dependencies = ["pefile", "capstone>=5"]
+
+[project.scripts]
+x2rc = "x2rc.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["tools"]

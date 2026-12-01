@@ -1,0 +1,66 @@
+# Sekiro: Shadows Die Twice, PC version. Each game's constants, module list and overrides live only in its own profile.
+name = "sekiro"
+guest = "win64"
+rom_dir = "rom/sekiro"   # read-only input: the user's own install of the PC version (never committed); sekiro.exe's code section is plain, so it can be analysed statically
+main_module = "sekiro.exe"
+modules = ["sekiro.exe", "steam_api64.dll", "fmodex64.dll", "fmod_event64.dll",
+           "fmod_event_net64.dll", "bink2w64.dll", "oo2core_6_win64.dll", "amd_ags_x64.dll"]
+# Middleware shipped with the game becomes whole extra AOT modules: Oodle decompression, Bink 2 video, FMOD Ex audio (the trade-offs are under "Sound and cutscene video" in the README)
+aot_modules = ["oo2core_6_win64.dll", "bink2w64.dll", "fmodex64.dll", "fmod_event64.dll"]
+# Memory order of ordinary guest accesses (runtime/pcrecomp/x2_memory.h): tso = aligned accesses use LDAPR/STLR,
+# matching x86's order without barriers. relaxed crashes in this game (see the automated benchmark section of the README).
+memory_model = "tso"
+
+# Version knowledge is keyed by build: the PE's CodeView PDB GUID + age. Fixed addresses may only be used on the build they were found in.
+[[build]]
+module = "sekiro.exe"
+pdb_guid = "4D269CE09F734463AD89FD87170645E7"
+pdb_age = 1
+file_version = "1.6.0.0"
+timestamp = 0x5fa3e066
+size = 68005144
+sha256 = "10f08e8082016659951d42a7820c9021f65bc23dc91c2b2859279c3c0628e6b4"
+source = "the user's own install of the PC version 1.06 (file version 1.6.0.0); checked by PDB GUID + age and sha256"
+
+[[build]]
+module = "oo2core_6_win64.dll"
+size = 1085952
+sha256 = "988e8226d129b03011a96f51b476e86d38c0c3e817266375a78a7cf3b85d93c4"
+
+[[build]]
+module = "bink2w64.dll"
+pdb_guid = "7D541A9A0BA848A487F7FD2BDDA42169"
+pdb_age = 1
+file_version = "1.100k"
+size = 374272
+sha256 = "c50d3f534986cb6b3f0eb32ecc9abc036d2bb670f85280c3ec10c5fdfe4f6b97"
+
+[[build]]
+module = "fmodex64.dll"
+pdb_guid = "ADB8E903CBA04AD99613524D9D74AEC5"
+pdb_age = 1
+file_version = "4.44.61"
+size = 1646080
+sha256 = "172af44f922d86fe41dcbf002eeab490afaf42e959387c6c34db232d9593e042"
+
+[[build]]
+module = "fmod_event64.dll"
+pdb_guid = "25B9B6B9ABA54B6196BE39243179CE12"
+pdb_age = 1
+file_version = "4.44.61"
+size = 561664
+sha256 = "eb29f17182e75ecd2a411743ba55327536f64af940d2f695fc5cc84f1ec18761"
+
+[observed]  # measured again 2026-11-15
+image_base = 0x140000000
+entry_rva = 0x235a28c
+text_size = 0x291bc47
+pdata_entries = 227847
+nonstandard_sections = [".interpr", ".gfids", ".bind"]
+runtime_shader_compiler = "D3DCOMPILER_43.dll"
+imports = ["steam_api64.dll", "dxgi.dll", "WS2_32.dll", "amd_ags_x64.dll", "fmodex64.dll",
+           "fmod_event64.dll", "oo2core_6_win64.dll", "WLDAP32.dll", "CRYPT32.dll",
+           "ADVAPI32.dll", "WINMM.dll", "bink2w64.dll", "KERNEL32.dll", "USER32.dll",
+           "GDI32.dll", "SHELL32.dll", "ole32.dll", "OLEAUT32.dll", "IMM32.dll",
+           "d3d11.dll", "d3dx11_43.dll", "d3d9.dll", "XINPUT1_3.dll", "DINPUT8.dll",
+           "D3DCOMPILER_43.dll"]

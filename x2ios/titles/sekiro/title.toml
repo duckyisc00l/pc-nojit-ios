@@ -1,0 +1,15 @@
+# Sekiro: Shadows Die Twice, PC version: the first target. Core code must not refer to this directory.
+name = "sekiro"
+guest = "win64"
+rom_dir = "rom/Sekiro - Shadows Die Twice"   # relative to the repository root, never committed
+main_module = "sekiro.exe"
+modules = ["sekiro.exe", "steam_api64.dll", "fmodex64.dll", "fmod_event64.dll",
+           "fmod_event_net64.dll", "bink2w64.dll", "oo2core_6_win64.dll", "amd_ags_x64.dll"]
+
+[observed]  # read-only scan 2026-10-30, measured
+image_base = 0x140000000
+entry_rva = 0x235a28c
+text_size = 0x291bc47
+pdata_entries = 227847
+nonstandard_sections = [".interpr", ".gfids", ".bind"]
+runtime_shader_compiler = "D3DCOMPILER_43.dll"

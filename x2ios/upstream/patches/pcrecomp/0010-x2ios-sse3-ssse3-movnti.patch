@@ -1,0 +1,66 @@
+--- a/tools/lift/lift64_cpu.py
++++ b/tools/lift/lift64_cpu.py
+@@ -280,6 +280,8 @@
+ PINTEGER_MISC = frozenset({
+     'pmullw', 'pmulhw', 'pmulhuw', 'pmaddwd', 'pavgb', 'pavgw',
+     'pmovmskb', 'pslldq', 'psrldq', 'pextrw', 'pinsrw', 'pshufb', 'pmuludq',
++    # x2ios: SSE3 lane shuffles/alternating add-sub and the SSSE3 byte multiply-add
++    'addsubps', 'addsubpd', 'movsldup', 'movshdup', 'pmaddubsw',
+ })
+ 
+ SSE64_MNEMONICS = (SSE_MNEMONICS | SSE64_EXTRA
+@@ -602,6 +604,35 @@
+             return ['{ XMM _d = c->xmm[%d], _s = %s; c->xmm[%d].u64[0] = (uint64_t)_d.u32[0] * _s.u32[0];'
+                     ' c->xmm[%d].u64[1] = (uint64_t)_d.u32[2] * _s.u32[2]; }' % (k, self._xm(insn, s), k, k)]
+ 
++        if m == 'pmaddubsw':
++            # x2ios: unsigned bytes of the destination times signed bytes of the
++            # source, adjacent products added with signed 16-bit saturation
++            k = self._xi(d)
++            out = ['{ XMM _d = c->xmm[%d], _s = %s; int32_t _t;' % (k, self._xm(insn, s))]
++            for i in range(8):
++                out.append(' _t = (int32_t)_d.u8[%d] * _s.i8[%d] + (int32_t)_d.u8[%d] * _s.i8[%d];'
++                           ' c->xmm[%d].i16[%d] = (int16_t)(_t > 32767 ? 32767 : _t < -32768 ? -32768 : _t);'
++                           % (2 * i, 2 * i, 2 * i + 1, 2 * i + 1, k, i))
++            out.append(' }')
++            return [''.join(out)]
++
++        if m in ('movsldup', 'movshdup'):
++            k = self._xi(d)
++            o = 0 if m == 'movsldup' else 1
++            return ['{ XMM _s = %s; c->xmm[%d].u32[0] = _s.u32[%d]; c->xmm[%d].u32[1] = _s.u32[%d];'
++                    ' c->xmm[%d].u32[2] = _s.u32[%d]; c->xmm[%d].u32[3] = _s.u32[%d]; }'
++                    % (self._xm(insn, s), k, o, k, o, k, 2 + o, k, 2 + o)]
++
++        if m in ('addsubps', 'addsubpd'):
++            # even lanes subtract, odd lanes add
++            k = self._xi(d)
++            fld, n = ('f32', 4) if m == 'addsubps' else ('f64', 2)
++            out = ['{ XMM _s = %s;' % self._xm(insn, s)]
++            for i in range(n):
++                out.append(' c->xmm[%d].%s[%d] %s= _s.%s[%d];' % (k, fld, i, '+' if i & 1 else '-', fld, i))
++            out.append(' }')
++            return [''.join(out)]
++
+         if m == 'pmaddwd':
+             k = self._xi(d)
+             out = ['{ XMM _d = c->xmm[%d], _s = %s;' % (k, self._xm(insn, s))]
+@@ -698,7 +729,8 @@
+             elif self._is_xmm(s):
+                 cnt = 'c->xmm[%d].u64[0]' % self._xi(s)
+             else:
+-                return [_todo(ea, '%s %s' % (m, insn.op_str))]
++                # x2ios: m128 count operand - the count is its low quadword
++                cnt = 'rd64(%s)' % self.addr_expr(insn, s)
+             width = {'u16': 16, 'i16': 16, 'u32': 32, 'i32': 32, 'u64': 64}[fld]
+             out = ['{ uint64_t _n = %s;' % cnt]
+             # A count at or past the width zeroes the lanes, except for an
+@@ -1079,7 +1111,7 @@
+                         % (cond, self.dst_write(insn, d, self.src(insn, sop)))]
+ 
+         # ---- data movement ----
+-        if m in ('mov', 'movabs'):
++        if m in ('mov', 'movabs', 'movnti'):   # x2ios: movnti is a plain store here (no cache to bypass)
+             d, s = two()
+             return [self.dst_write(insn, d, self.src_ext(insn, s, d.size))]
+         if m == 'lea':

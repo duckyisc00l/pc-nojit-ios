@@ -1,0 +1,77 @@
+name: m1-proof
+# Proof test: a small x86-64 Windows program is translated ahead of time on Windows,
+# built into an iPhone app on a Mac, and run in the iPhone Simulator. No JIT anywhere.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: m1
+  cancel-in-progress: false
+jobs:
+  lift:
+    runs-on: windows-2025
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        guest: [a, b]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install pefile capstone
+      - run: python x2ios/tools/upstream_sync.py pcrecomp
+      - name: native, catalog, lift, host check
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p results
+          for s in native catalog lift host; do
+            echo "=== $s"
+            python -X utf8 x2ios/tests/m1/build_m1.py --guest ${{ matrix.guest }} $s 2>&1 | tee -a results/windows-${{ matrix.guest }}.txt
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lifted-${{ matrix.guest }}
+          path: |
+            x2ios/build/m1/${{ matrix.guest }}/gen/
+            x2ios/build/m1/${{ matrix.guest }}/expected.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: winlog-${{ matrix.guest }}, path: results/ }
+
+  ios:
+    needs: lift
+    runs-on: macos-15
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { guest: a, app: X2M1, bundle: dev.pcnojit.m1 }
+          - { guest: b, app: X2M1B, bundle: dev.pcnojit.m1b }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: python x2ios/tools/upstream_sync.py pcrecomp
+      - uses: actions/download-artifact@v4
+        with: { name: lifted-${{ matrix.guest }}, path: x2ios/build/m1/${{ matrix.guest }} }
+      - name: build for the Simulator
+        run: python ci/mac_ios.py x2ios/build/m1/${{ matrix.guest }} sim ${{ matrix.app }} ${{ matrix.bundle }} x2ios/tests/m1 2>&1 | tee build-sim.txt
+      - name: run in the Simulator
+        continue-on-error: true
+        run: bash ci/sim_run.sh x2ios/build/m1/${{ matrix.guest }}/sim/Payload/${{ matrix.app }}.app ${{ matrix.bundle }} results/sim-${{ matrix.guest }} 120
+      - name: build the iPhone IPA (unsigned)
+        run: python ci/mac_ios.py x2ios/build/m1/${{ matrix.guest }} device ${{ matrix.app }} ${{ matrix.bundle }} x2ios/tests/m1 2>&1 | tee build-device.txt
+      - name: publish results to branch r-m1-${{ matrix.guest }}
+        if: always()
+        run: |
+          mkdir -p results/sim-${{ matrix.guest }}
+          cp build-*.txt results/ 2>/dev/null || true
+          cp x2ios/build/m1/${{ matrix.guest }}/*.ipa results/ 2>/dev/null || true
+          cd results
+          git init -q -b r && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "m1 ${{ matrix.guest }} run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:r-m1-${{ matrix.guest }}

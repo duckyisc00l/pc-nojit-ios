@@ -1,0 +1,12 @@
+/rom/
+/build/
+/out/
+*.exe
+*.dll
+*.pdb
+*.ipa
+__pycache__/
+*.egg-info/
+.venv/
+# Products generated from game code
+/titles/*/generated/

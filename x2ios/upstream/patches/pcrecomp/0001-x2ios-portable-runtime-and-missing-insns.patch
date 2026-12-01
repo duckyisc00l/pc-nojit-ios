@@ -1,0 +1,421 @@
+diff --git a/runtime/recomp64_cpu/cpu64.h b/runtime/recomp64_cpu/cpu64.h
+index d645a80..91aab2d 100644
+--- a/runtime/recomp64_cpu/cpu64.h
++++ b/runtime/recomp64_cpu/cpu64.h
+@@ -90,6 +90,9 @@ typedef struct {
+ #define SET64(r, v)   ((r) = (uint64_t)(v))
+ 
+ /* ---- memory access: a register holds a real 64-bit address ---- */
++#ifdef X2_PORTABLE_SEG
++#include "x2_memory.h"
++#else
+ static inline uint8_t  rd8 (uint64_t a) { return *(uint8_t  *)(uintptr_t)a; }
+ static inline uint16_t rd16(uint64_t a) { return *(uint16_t *)(uintptr_t)a; }
+ static inline uint32_t rd32(uint64_t a) { return *(uint32_t *)(uintptr_t)a; }
+@@ -98,36 +101,29 @@ static inline void wr8 (uint64_t a, uint8_t  v) { *(uint8_t  *)(uintptr_t)a = v;
+ static inline void wr16(uint64_t a, uint16_t v) { *(uint16_t *)(uintptr_t)a = v; }
+ static inline void wr32(uint64_t a, uint32_t v) { *(uint32_t *)(uintptr_t)a = v; }
+ static inline void wr64(uint64_t a, uint64_t v) { *(uint64_t *)(uintptr_t)a = v; }
++#endif
+ 
+-/* 128-bit move, for movaps/movups/movdqa and friends. memcpy rather than a
+- * pointer store: the aligned and unaligned forms differ only in whether the
+- * hardware faults, and a lifted build should not fault where the original did
+- * not merely because the host allocator moved a buffer. */
+-static inline void rd128(uint64_t a, XMM *d) { memcpy(d, (const void *)(uintptr_t)a, 16); }
+-static inline void wr128(uint64_t a, const XMM *s) { memcpy((void *)(uintptr_t)a, s, 16); }
++/* XMM moves share the scalar guest-memory ordering path. Two 64-bit lanes
++ * preserve unaligned addressing without claiming 128-bit atomicity. */
++static inline void rd128(uint64_t a, XMM *d) { d->u64[0] = rd64(a); d->u64[1] = rd64(a + 8); }
++static inline void wr128(uint64_t a, const XMM *s) { wr64(a, s->u64[0]); wr64(a + 8, s->u64[1]); }
+ 
+ /* ---- gs: the TEB ----
+  * The only segment in long mode with a base that addresses anything. Thread
+  * information block accesses (stack limits, TLS, the SEH chain) come through
+  * it and nothing else does. */
+-#if defined(_MSC_VER)
++#if defined(_MSC_VER) && !defined(X2_PORTABLE_SEG)
+ static inline uint64_t rd_gs64(uint64_t off) { return __readgsqword((unsigned long)off); }
+ static inline uint32_t rd_gs32(uint64_t off) { return __readgsdword((unsigned long)off); }
+ static inline void wr_gs64(uint64_t off, uint64_t v) { __writegsqword((unsigned long)off, v); }
+ static inline void wr_gs32(uint64_t off, uint32_t v) { __writegsdword((unsigned long)off, v); }
+ #else
+-static inline uint64_t rd_gs64(uint64_t off) {
+-    uint64_t v; __asm__ __volatile__("movq %%gs:(%1), %0" : "=r"(v) : "r"(off)); return v;
+-}
+-static inline uint32_t rd_gs32(uint64_t off) {
+-    uint32_t v; __asm__ __volatile__("movl %%gs:(%1), %0" : "=r"(v) : "r"(off)); return v;
+-}
+-static inline void wr_gs64(uint64_t off, uint64_t v) {
+-    __asm__ __volatile__("movq %0, %%gs:(%1)" :: "r"(v), "r"(off));
+-}
+-static inline void wr_gs32(uint64_t off, uint32_t v) {
+-    __asm__ __volatile__("movl %0, %%gs:(%1)" :: "r"(v), "r"(off));
+-}
++/* x2ios: on hosts without a gs segment (arm64), the TEB is a block of memory the runtime allocates for each guest thread */
++extern uint8_t *x2_guest_teb(void);
++static inline uint64_t rd_gs64(uint64_t off) { uint64_t v; memcpy(&v, x2_guest_teb() + off, 8); return v; }
++static inline uint32_t rd_gs32(uint64_t off) { uint32_t v; memcpy(&v, x2_guest_teb() + off, 4); return v; }
++static inline void wr_gs64(uint64_t off, uint64_t v) { memcpy(x2_guest_teb() + off, &v, 8); }
++static inline void wr_gs32(uint64_t off, uint32_t v) { memcpy(x2_guest_teb() + off, &v, 4); }
+ #endif
+ 
+ /* ---- atomics ---- */
+@@ -173,6 +169,23 @@ static inline uint64_t atomic_xchg64(uint64_t a, uint64_t v) {
+ #endif
+ 
+ /* ---- RFLAGS pack/unpack (modelled bits only) ---- */
++/* x2ios: narrow CAS for lock-prefixed byte/word read-modify-writes */
++#if defined(_MSC_VER)
++static inline uint8_t atomic_cmpxchg8(uint64_t a, uint8_t cmp, uint8_t nv) {
++    return (uint8_t)_InterlockedCompareExchange8((volatile char *)(uintptr_t)a, (char)nv, (char)cmp);
++}
++static inline uint16_t atomic_cmpxchg16(uint64_t a, uint16_t cmp, uint16_t nv) {
++    return (uint16_t)_InterlockedCompareExchange16((volatile short *)(uintptr_t)a, (short)nv, (short)cmp);
++}
++#else
++static inline uint8_t atomic_cmpxchg8(uint64_t a, uint8_t cmp, uint8_t nv) {
++    return __sync_val_compare_and_swap((volatile uint8_t *)(uintptr_t)a, cmp, nv);
++}
++static inline uint16_t atomic_cmpxchg16(uint64_t a, uint16_t cmp, uint16_t nv) {
++    return __sync_val_compare_and_swap((volatile uint16_t *)(uintptr_t)a, cmp, nv);
++}
++#endif
++
+ static inline uint64_t eflags_pack(CPU *c) {
+     return 0x202u | (c->cf) | (c->pf << 2) | (c->af << 4) |
+            (c->zf << 6) | (c->sf << 7) | (c->of << 11);
+@@ -196,8 +209,11 @@ static inline uint64_t pop64(CPU *c) { uint64_t v = rd64(c->rsp); c->rsp += 8; r
+ static inline void do_cpuid(CPU *c)
+ {
+     int r[4] = { 0, 0, 0, 0 };
+-#if defined(_MSC_VER)
++#if defined(_MSC_VER) && !defined(X2_PORTABLE_SEG)
+     __cpuidex(r, (int)(uint32_t)c->rax, (int)(uint32_t)c->rcx);
++#else
++    extern void x2_cpuid(int r[4], uint32_t leaf, uint32_t subleaf);
++    x2_cpuid(r, (uint32_t)c->rax, (uint32_t)c->rcx);
+ #endif
+     SET32(c->rax, (uint32_t)r[0]);
+     SET32(c->rbx, (uint32_t)r[1]);
+@@ -379,6 +395,80 @@ static inline uint64_t op_ror(CPU *c, uint64_t v, uint64_t n, int sz) {
+     c->of = (((r >> (w - 1)) ^ (r >> (w - 2))) & 1) ? 1 : 0;
+     return r;
+ }
++/* RCL/RCR rotate through CF: the count is masked as for the other rotates,
++ * and the 8/16-bit forms rotate a (w+1)-bit value, so they reduce it mod
++ * w+1. A zero count changes nothing. OF uses the count-1 definition (RCL:
++ * result MSB xor new CF; RCR: original MSB xor original CF) for every count. */
++static inline uint64_t op_rcl(CPU *c, uint64_t v, uint64_t n, int sz) {
++    int w = sz * 8;
++    n &= (sz == 8) ? 63 : 31;
++    if (sz < 4) n %= (uint64_t)(w + 1);
++    uint64_t m = mask_sz(sz), cf = c->cf & 1;
++    v &= m;
++    if (!n) return v;
++    for (uint64_t i = 0; i < n; i++) {
++        uint64_t out = (v >> (w - 1)) & 1;
++        v = ((v << 1) | cf) & m;
++        cf = out;
++    }
++    c->cf = cf ? 1 : 0;
++    c->of = (((v >> (w - 1)) & 1) ^ cf) ? 1 : 0;
++    return v;
++}
++static inline uint64_t op_rcr(CPU *c, uint64_t v, uint64_t n, int sz) {
++    int w = sz * 8;
++    n &= (sz == 8) ? 63 : 31;
++    if (sz < 4) n %= (uint64_t)(w + 1);
++    uint64_t m = mask_sz(sz), cf = c->cf & 1;
++    v &= m;
++    if (!n) return v;
++    c->of = (((v >> (w - 1)) & 1) ^ cf) ? 1 : 0;
++    for (uint64_t i = 0; i < n; i++) {
++        uint64_t out = v & 1;
++        v = (v >> 1) | (cf << (w - 1));
++        cf = out;
++    }
++    c->cf = cf ? 1 : 0;
++    return v;
++}
++/* DIV/IDIV r/m64 divide RDX:RAX. Compilers set RDX to the zero or sign
++ * extension of RAX first, which is the fast path; a genuine 128-bit dividend
++ * uses the host's 128/64 division. A quotient that does not fit is #DE on
++ * x86 and stops here; a zero divisor behaves as the host division does. */
++static inline void op_div64(CPU *c, uint64_t d, uint64_t va) {
++    if (!c->rdx) { uint64_t n = c->rax; c->rax = n / d; c->rdx = n % d; return; }
++    if (c->rdx >= d) { RECOMP_TODO(va, "div: quotient overflow (#DE)"); return; }
++#if defined(_MSC_VER) && !defined(__clang__)
++    uint64_t r, q = _udiv128(c->rdx, c->rax, d, &r);
++#else
++    unsigned __int128 n = ((unsigned __int128)c->rdx << 64) | c->rax;
++    uint64_t q = (uint64_t)(n / d), r = (uint64_t)(n % d);
++#endif
++    c->rax = q; c->rdx = r;
++}
++static inline void op_idiv64(CPU *c, int64_t d, uint64_t va) {
++    int64_t lo = (int64_t)c->rax;
++    if (c->rdx == (lo < 0 ? ~(uint64_t)0 : 0)) { c->rax = (uint64_t)(lo / d); c->rdx = (uint64_t)(lo % d); return; }
++#if defined(_MSC_VER) && !defined(__clang__)
++    /* Magnitudes through _udiv128, then the x86 signs: the quotient's is the
++     * xor of both, the remainder's follows the dividend. */
++    int neg = (int64_t)c->rdx < 0;
++    uint64_t hi = c->rdx, lo2 = c->rax;
++    if (neg) { lo2 = ~lo2 + 1; hi = ~hi + (lo2 == 0); }
++    uint64_t dmag = d < 0 ? (uint64_t)0 - (uint64_t)d : (uint64_t)d, rmag;
++    if (hi >= dmag) { RECOMP_TODO(va, "idiv: quotient overflow (#DE)"); return; }
++    uint64_t qmag = _udiv128(hi, lo2, dmag, &rmag);
++    int qneg = neg ^ (d < 0);
++    if (qmag > (qneg ? (uint64_t)1 << 63 : (uint64_t)INT64_MAX)) { RECOMP_TODO(va, "idiv: quotient overflow (#DE)"); return; }
++    int64_t q = (int64_t)(qneg ? (uint64_t)0 - qmag : qmag), r = (int64_t)(neg ? (uint64_t)0 - rmag : rmag);
++#else
++    __int128 n = (__int128)(((unsigned __int128)c->rdx << 64) | c->rax);
++    __int128 q128 = n / d;
++    if (q128 > INT64_MAX || q128 < INT64_MIN) { RECOMP_TODO(va, "idiv: quotient overflow (#DE)"); return; }
++    int64_t q = (int64_t)q128, r = (int64_t)(n % d);
++#endif
++    c->rax = (uint64_t)q; c->rdx = (uint64_t)r;
++}
+ static inline uint64_t op_shld(CPU *c, uint64_t d, uint64_t s, uint64_t n, int sz) {
+     int w = sz * 8;
+     n &= (sz == 8) ? 63 : 31;
+@@ -499,16 +589,16 @@ static inline uint64_t op_bsr(CPU *c, uint64_t old, uint64_t v, int sz) {
+ }
+ 
+ /* ---- SSE memory operands ----
+- * memcpy throughout: an SSE memory operand is frequently unaligned (movups
++ * Ordered scalar helpers below also support unaligned operands (movups
+  * exists for a reason), and on x64 the compiler emits movups far more often
+  * than on x86 because it no longer has the x87 stack to fall back on. */
+-static inline float  rdss(uint64_t a) { float  f; memcpy(&f, (const void *)(uintptr_t)a, 4); return f; }
+-static inline double rdsd(uint64_t a) { double d; memcpy(&d, (const void *)(uintptr_t)a, 8); return d; }
+-static inline XMM    rdxm(uint64_t a) { XMM x;    memcpy(&x, (const void *)(uintptr_t)a, 16); return x; }
++static inline float  rdss(uint64_t a) { uint32_t b = rd32(a); float f; memcpy(&f, &b, 4); return f; }
++static inline double rdsd(uint64_t a) { uint64_t b = rd64(a); double d; memcpy(&d, &b, 8); return d; }
++static inline XMM    rdxm(uint64_t a) { XMM x; rd128(a, &x); return x; }
+ static inline float  rdf32(uint64_t a) { return rdss(a); }
+-static inline void   wrss(uint64_t a, float  v) { memcpy((void *)(uintptr_t)a, &v, 4); }
+-static inline void   wrsd(uint64_t a, double v) { memcpy((void *)(uintptr_t)a, &v, 8); }
+-static inline void   wrxm(uint64_t a, XMM    v) { memcpy((void *)(uintptr_t)a, &v, 16); }
++static inline void   wrss(uint64_t a, float  v) { uint32_t b; memcpy(&b, &v, 4); wr32(a, b); }
++static inline void   wrsd(uint64_t a, double v) { uint64_t b; memcpy(&b, &v, 8); wr64(a, b); }
++static inline void   wrxm(uint64_t a, XMM    v) { wr128(a, &v); }
+ 
+ /* MOVSS/MOVSD from memory zero the rest of the register; the register-to-
+  * register forms leave the high lanes alone. Named helpers because getting it
+@@ -587,6 +677,23 @@ static inline uint32_t sse_movmskpd(const XMM *x) {
+     return (uint32_t)((x->u64[0] >> 63) & 1) | (uint32_t)(((x->u64[1] >> 63) & 1) << 1);
+ }
+ 
++/* x2ios: rdtsc reads a monotonic host counter provided by the runtime */
++uint64_t x2_rdtsc(void);
++
++static inline uint32_t op_bswap32(uint64_t v) {
++    uint32_t x = (uint32_t)v;
++    return (x >> 24) | ((x >> 8) & 0xFF00u) | ((x << 8) & 0xFF0000u) | (x << 24);
++}
++static inline uint64_t op_bswap64(uint64_t v) {
++    return ((uint64_t)op_bswap32(v) << 32) | op_bswap32(v >> 32);
++}
++static inline uint64_t op_popcnt(CPU *c, uint64_t v) {
++    uint64_t n = 0;
++    for (uint64_t x = v; x; x &= x - 1) n++;
++    c->zf = (v == 0); c->cf = c->of = c->sf = c->af = c->pf = 0;
++    return n;
++}
++
+ /* ---- control transfer, provided by the generated dispatch table ---- */
+ void dispatch(CPU *c, uint64_t target);
+ void dispatch_jmp(CPU *c, uint64_t target);
+diff --git a/tools/lift/lift64_cpu.py b/tools/lift/lift64_cpu.py
+index 7bbe9ab..b643687 100644
+--- a/tools/lift/lift64_cpu.py
++++ b/tools/lift/lift64_cpu.py
+@@ -183,7 +183,7 @@ SSE64_EXTRA = (
+     frozenset(PACKED_ARITH) | frozenset(PACKED_MINMAX)
+     | frozenset({'shufps', 'shufpd', 'unpcklps', 'unpckhps',
+                  'unpcklpd', 'unpckhpd', 'movhlps', 'movlhps',
+-                 'movmskps', 'movmskpd', 'sqrtps', 'rcpps',
++                 'movmskps', 'movmskpd', 'sqrtps', 'sqrtpd', 'rcpps',
+                  'rsqrtps', 'rsqrtss', 'rcpss', 'cvtdq2pd',
+                  'movlps', 'movhps', 'movlpd', 'movhpd',
+                  'cvtsi2ssl', 'cvtsi2sdl', 'cvtsi2ssq', 'cvtsi2sdq',
+@@ -279,7 +279,7 @@ SSE64_MOV128 = frozenset({'movntdqa', 'lddqu'})
+ 
+ PINTEGER_MISC = frozenset({
+     'pmullw', 'pmulhw', 'pmulhuw', 'pmaddwd', 'pavgb', 'pavgw',
+-    'pmovmskb', 'pslldq', 'psrldq', 'pextrw', 'pinsrw', 'pshufb',
++    'pmovmskb', 'pslldq', 'psrldq', 'pextrw', 'pinsrw', 'pshufb', 'pmuludq',
+ })
+ 
+ SSE64_MNEMONICS = (SSE_MNEMONICS | SSE64_EXTRA
+@@ -585,15 +585,23 @@ class Lifter:
+         if m in ('pmullw', 'pmulhw', 'pmulhuw'):
+             k = self._xi(d)
+             fld = 'u16' if m == 'pmulhuw' else 'i16'
++            # x2ios: unsigned lanes multiply in uint32 - 0xFFFF * 0xFFFF overflows int32
++            wide = 'uint32_t' if m == 'pmulhuw' else 'int32_t'
+             shift = 0 if m == 'pmullw' else 16
+             out = ['{ XMM _d = c->xmm[%d], _s = %s;' % (k, self._xm(insn, s))]
+             for i in range(8):
+-                out.append(' c->xmm[%d].u16[%d] = (uint16_t)(((int32_t)_d.%s[%d] *'
+-                           ' (int32_t)_s.%s[%d]) >> %d);'
+-                           % (k, i, fld, i, fld, i, shift))
++                out.append(' c->xmm[%d].u16[%d] = (uint16_t)(((%s)_d.%s[%d] *'
++                           ' (%s)_s.%s[%d]) >> %d);'
++                           % (k, i, wide, fld, i, wide, fld, i, shift))
+             out.append(' }')
+             return [''.join(out)]
+ 
++        if m == 'pmuludq':
++            # x2ios: low dword of each qword lane, multiplied to a full 64 bits
++            k = self._xi(d)
++            return ['{ XMM _d = c->xmm[%d], _s = %s; c->xmm[%d].u64[0] = (uint64_t)_d.u32[0] * _s.u32[0];'
++                    ' c->xmm[%d].u64[1] = (uint64_t)_d.u32[2] * _s.u32[2]; }' % (k, self._xm(insn, s), k, k)]
++
+         if m == 'pmaddwd':
+             k = self._xi(d)
+             out = ['{ XMM _d = c->xmm[%d], _s = %s;' % (k, self._xm(insn, s))]
+@@ -821,6 +829,11 @@ class Lifter:
+             rd_ = self._sd if wide else self._ss
+             return ['%s = %s(%s);' % (rd_(insn, d), 'sqrt' if wide else 'sqrtf',
+                                       rd_(insn, s))]
++        if m == 'sqrtpd':
++            n = self._xi(d)
++            body = ' '.join('c->xmm[%d].f64[%d] = sqrt(_s.f64[%d]);' % (n, i, i)
++                            for i in range(2))
++            return ['{ XMM _s = %s; %s }' % (self._xm(insn, s), body)]
+         if m == 'sqrtps':
+             n = self._xi(d)
+             body = ' '.join('c->xmm[%d].f32[%d] = sqrtf(_s.f32[%d]);' % (n, i, i)
+@@ -851,7 +864,7 @@ class Lifter:
+ 
+         # ---- compares that write a mask ----
+         mm = SSE_CMP_RE.match(m)
+-        if mm:
++        if mm and mm.group(2) in ('ss', 'sd'):
+             pred, width = mm.group(1), mm.group(2)
+             wide = width == 'sd'
+             rd_ = self._sd if wide else self._ss
+@@ -1001,6 +1014,15 @@ class Lifter:
+ 
+     # ---- per-instruction translation --------------------------------------
+     def translate(self, insn, labels):
++        lines = self._translate(insn, labels)
++        m = insn.mnemonic
++        # x2ios: a lock-prefixed read-modify-write must stay atomic once threads run
++        # on more than one core. xadd/cmpxchg/xchg already lift to atomics.
++        if m.startswith('lock ') and m.split()[-1] not in LOCK_NATIVE:
++            lines = [_lock_rmw(l, insn) for l in lines]
++        return lines
++
++    def _translate(self, insn, labels):
+         m = insn.mnemonic
+         ops = insn.operands
+         ea = insn.address
+@@ -1141,10 +1163,10 @@ class Lifter:
+             fn = {'shl': 'op_shl', 'sal': 'op_shl', 'shr': 'op_shr', 'sar': 'op_sar'}[m]
+             return [self.dst_write(insn, d, '%s(c, %s, %s, %d)'
+                                    % (fn, self._read_dst(insn, d), cnt, d.size))]
+-        if m in ('rol', 'ror'):
++        if m in ('rol', 'ror', 'rcl', 'rcr'):
+             d = ops[0]
+             cnt = self.src(insn, ops[1]) if len(ops) > 1 else '1'
+-            fn = 'op_rol' if m == 'rol' else 'op_ror'
++            fn = 'op_' + m
+             return [self.dst_write(insn, d, '%s(c, %s, %s, %d)'
+                                    % (fn, self._read_dst(insn, d), cnt, d.size))]
+         if m in ('shld', 'shrd'):
+@@ -1164,6 +1186,17 @@ class Lifter:
+             return [self.dst_write(insn, d, '%s(c, %s, %s, %d)'
+                                    % (fn, self._read_dst(insn, d),
+                                       self.src(insn, s), d.size))]
++        if m == 'rdtsc':
++            # x2ios: a monotonic host counter (1 GHz); games calibrate it against QueryPerformanceCounter
++            return ['{ uint64_t _t = x2_rdtsc(); SET32(c->rax, (uint32_t)_t); SET32(c->rdx, (uint32_t)(_t >> 32)); }']
++        if m == 'bswap':
++            d = ops[0]
++            if d.size not in (4, 8):
++                raise self._bad_size(insn, d, 'bswap')
++            return [self.dst_write(insn, d, 'op_bswap%d(%s)' % (d.size * 8, self._read_dst(insn, d)))]
++        if m == 'popcnt':
++            d, s = two()
++            return [self.dst_write(insn, d, 'op_popcnt(c, %s)' % self.src(insn, s))]
+         if m in ('bsf', 'bsr'):
+             d, s = two()
+             fn = 'op_' + m
+@@ -1310,18 +1343,11 @@ class Lifter:
+             v = self.src(insn, s)
+             sg = (m == 'idiv')
+             if sz == 8:
+-                # The true operation is 128/64. A compiler emits this shape only
+-                # after setting rdx to the sign extension of rax (cqo) or to
+-                # zero, so the 64/64 form below is what actually runs. A genuine
+-                # 128-bit numerator would need __int128 and is caught, not guessed.
++                # The true operation is 128/64 (RDX:RAX). The helpers take the
++                # 64/64 fast path when RDX extends RAX and divide 128 bits otherwise.
+                 if sg:
+-                    return ['{ int64_t _n=(int64_t)c->rax, _d=(int64_t)(%s);' % v,
+-                            '  if ((c->rdx != 0) && (c->rdx != ~(uint64_t)0))'
+-                            ' RECOMP_TODO(0x%X, "idiv: true 128-bit numerator");' % ea,
+-                            '  c->rax=(uint64_t)(_n/_d); c->rdx=(uint64_t)(_n%_d); }']
+-                return ['{ uint64_t _n=c->rax, _d=(uint64_t)(%s);' % v,
+-                        '  if (c->rdx != 0) RECOMP_TODO(0x%X, "div: true 128-bit numerator");' % ea,
+-                        '  c->rax=_n/_d; c->rdx=_n%_d; }']
++                    return ['op_idiv64(c, (int64_t)(%s), 0x%Xull);' % (v, ea)]
++                return ['op_div64(c, (uint64_t)(%s), 0x%Xull);' % (v, ea)]
+             if sz == 4:
+                 if sg:
+                     return ['{ int64_t _n=(int64_t)(((uint64_t)R32(c->rdx)<<32)|R32(c->rax));'
+@@ -1672,6 +1698,51 @@ class Lifter:
+ 
+ 
+ # ---- PE plumbing -----------------------------------------------------------
++LOCK_NATIVE = frozenset({'xadd', 'cmpxchg', 'xchg', 'cmpxchg8b', 'cmpxchg16b'})
++
++
++def _split_call(text, start):
++    """Arguments of the call whose '(' is at text[start], and the index after ')'."""
++    depth, args, cur = 0, [], start + 1
++    for i in range(start, len(text)):
++        ch = text[i]
++        if ch == '(':
++            depth += 1
++        elif ch == ')':
++            depth -= 1
++            if depth == 0:
++                args.append(text[cur:i].strip())
++                return args, i + 1
++        elif ch == ',' and depth == 1:
++            args.append(text[cur:i].strip())
++            cur = i + 1
++    raise NotImplementedError('unbalanced: ' + text)
++
++
++def _lock_rmw(line, insn):
++    """`wrN(A, f(rdN(A)))` -> a compare-and-swap loop on A. Lines that do not
++    touch memory pass through; any other shape is refused rather than lifted
++    as a plain, non-atomic read-modify-write."""
++    import re
++    s = line.strip()
++    m = re.match(r'wr(8|16|32|64)\(', s)
++    if not m:
++        if re.search(r'\bwr(8|16|32|64)\(', s):
++            raise NotImplementedError('lock %s: unsupported shape' % insn.op_str)
++        return line
++    w = m.group(1)
++    args, end = _split_call(s, m.end() - 1)
++    if len(args) != 2 or s[end:].strip() != ';':
++        raise NotImplementedError('lock %s: unsupported shape' % insn.op_str)
++    addr, val = args
++    rd = 'rd%s(%s)' % (w, addr)
++    if rd not in val:
++        raise NotImplementedError('lock %s: no read of the destination' % insn.op_str)
++    val = val.replace(rd, '_lo')
++    return ('{ uint64_t _la = %s; uint%s_t _lo, _ln; do { _lo = rd%s(_la); _ln = (uint%s_t)(%s); }'
++            ' while (atomic_cmpxchg%s(_la, _lo, _ln) != _lo); }' % (addr, w, w, w, val, w))
++
++
+ def load_bounds(path):
+     """Read an IDA/Ghidra export: `0xADDR  size  name` per line."""
+     bounds = {}

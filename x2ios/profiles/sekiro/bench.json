@@ -1,0 +1,30 @@
+{
+  "_": "Sekiro configuration for tools/ipad_bench.py: from start-up, pressing A walks through the title, prompts and the main menu's CONTINUE into the level of the save, then samples. Needs a save on the device. Measured (2026-11-17, iPad M5, build 20261116.232802, build/sekiro/bench/base-232802): in the level by 150 s; after A stops, about 50 s pass before the sampling window.",
+  "bundle": "dev.x2ios.sekiro",
+  "seconds": 300,
+  "window": 40,
+  "shots": [
+    110,
+    190,
+    296
+  ],
+  "env": [
+    "X2_PERF_CAPTURE=1",
+    "X2_LAUNCHER=0",
+    "X2_SAVED_CHOICES=0"
+  ],
+  "_script": "R3 (with no target, turns the camera back behind the character) is only a safeguard so the camera is the same every time; the draw count's variation was once blamed on the camera, but the screenshots showed it is distant walls switching (see _window).",
+  "script": [
+    "170 pad r3 0.2",
+    "185 pad r3 0.2"
+  ],
+  "repeat": [
+    {
+      "start": 30,
+      "stop": 150,
+      "every": 4,
+      "step": "pad a 0.1"
+    }
+  ],
+  "_window": "Sampling window 260-300 s: for the first minute or two after entering the level (about 150 s) streaming is still loading, and both the picture (675-1204 draws) and the bottleneck (GPU 45 ms, or CPU) change; it settles once the distant walls switch, around 200-235 s (measured t10-cam/t11/t12-cam, 2026-11-17)."
+}
