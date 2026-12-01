@@ -1,0 +1,200 @@
+2026-12-01 16:15:20.433 Df X2M1B[6596:640b] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1626  SetLoudnessFromLM(): is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-01 16:15:20.435 Df X2M1B[6596:640b] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1629  SetLoudnessFromLM(): is hardware supported? no
+2026-12-01 16:15:20.435 Df X2M1B[6596:640b] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1641  SetLoudnessFromLM(): hardware not supported, Loudness Manager disabled
+2026-12-01 16:15:20.437 Df X2M1B[6596:640b] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1459  Could not load preset file, invalid model/product name!
+2026-12-01 16:15:20.437 Df X2M1B[6596:640b] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3254  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-01 16:15:20.438 Df X2M1B[6596:63f1] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c1cd50, from  2 ch,  48000 Hz, Float32, interleaved to  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-01 16:15:20.438 Df X2M1B[6596:63f1] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1317  AudioConverter -> 0x600000c1cd50: The in-process GetProperty call returned 1886547824 for property 1936876385 with size 4.
+2026-12-01 16:15:20.438 Df X2M1B[6596:640b] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x10c410370>; running count now 1
+2026-12-01 16:15:20.439 Df X2M1B[6596:640b] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2849  FetchAndLogFrameSize starting IO deviceID=96, frame size is 512
+2026-12-01 16:15:20.442 Df X2M1B[6596:640b] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2655  aqmeio@0x10c811818: set input stream usage to 0 on device 96, err = 0
+2026-12-01 16:15:20.669 Df X2M1B[6596:640b] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2818  aqmeio@0x10c811818, device 96 (iOSSimulatorAudioDevice-6596-0), AudioDeviceStart (err 0)
+2026-12-01 16:15:20.761 Df X2M1B[6596:63f1] [com.apple.coreaudio:aurioc]            AURemoteIO.cpp:1666  Starting AURemoteIO(0x10d00c640)
+output client:  2 ch,  48000 Hz, Float32, interleaved, output HW:  2 ch,  44100 Hz, Float32, deinterleaved
+input client:   2 ch,      0 Hz, Int16, interleaved, input HW:   2 ch,      0 Hz, Int16, interleaved
+2026-12-01 16:15:20.763 Df X2M1B[6596:6419] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:1079  fetched workgroup 0x600001716340
+2026-12-01 16:15:20.778 Df X2M1B[6596:6419] [com.apple.coreaudio:auext]        AUOOPWorkgroups.mm:30    AUOOPWorkgroupManager: AddRemoteIOWorkgroup called with token 27017219.
+2026-12-01 16:15:20.779 Df X2M1B[6596:6419] [com.apple.coreaudio:auext]        AUOOPWorkgroups.mm:66    AUOOPWorkgroupManager: mutating workgroups.
+2026-12-01 16:15:20.780 Df X2M1B[6596:63f1] [com.apple.coreaudio:aurioc]            AURemoteIO.cpp:1727  workgroup port 0xc303
+2026-12-01 16:15:20.781 Df X2M1B[6596:644f] [com.apple.coreaudio:auext]        AUOOPWorkgroups.mm:30    AUOOPWorkgroupManager: AddRemoteIOWorkgroup called with token 27017218.
+2026-12-01 16:15:20.781 Df X2M1B[6596:644f] [com.apple.coreaudio:auext]        AUOOPWorkgroups.mm:66    AUOOPWorkgroupManager: mutating workgroups.
+2026-12-01 16:15:20.783 Df X2M1B[6596:640b] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <RemoteIOClient@0x10e019a00(@0x10e019c18); output; [6596]> is NOT Now Playing eligible
+2026-12-01 16:15:20.787 Df X2M1B[6596:640b] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <RemoteIOClient@0x10e019a00(@0x10e019c18); output; [6596]>; running count now 2
+2026-12-01 16:15:21.491 Df X2M1B[6596:63f1] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-12-01 16:15:21.510 Df X2M1B[6596:63f1] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002607480; process scope; status: target> was:none
+2026-12-01 16:15:21.510 A  X2M1B[6596:63f1] (GameController) [GCDeviceSession] Activate
+2026-12-01 16:15:21.531 Df X2M1B[6596:63f1] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-01 16:15:21.534 Df X2M1B[6596:63f1] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-01 16:15:21.535 Df X2M1B[6596:63f1] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-01 16:15:21.535 Df X2M1B[6596:63f1] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-01 16:15:21.556 Df X2M1B[6596:63f1] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c40d0d0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D)
+2026-12-01 16:15:21.558 Df X2M1B[6596:6410] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-01 16:15:21.586 Df X2M1B[6596:6410] [com.apple.xpc:session] [0x6000021119f0] Session created.
+2026-12-01 16:15:21.591 Df X2M1B[6596:6410] [com.apple.xpc:session] [0x6000021119f0] Session created from connection [0x10c30dac0]
+2026-12-01 16:15:21.601 Df X2M1B[6596:6410] [com.apple.xpc:connection] [0x10c30dac0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-01 16:15:21.603 Df X2M1B[6596:6410] [com.apple.xpc:session] [0x6000021119f0] Session activated
+2026-12-01 16:15:21.775 A  X2M1B[6596:640b] (RunningBoardServices) didChangeInheritances
+2026-12-01 16:15:21.791 A  X2M1B[6596:640b] (RunningBoardServices) didChangeInheritances
+2026-12-01 16:15:21.799 Df X2M1B[6596:63f1] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [930A9DA0-5F0A-41BE-BE2E-B1D626FD38B0] (reporting strategy default)>
+2026-12-01 16:15:21.799 Df X2M1B[6596:63f1] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [7F9A19D6-4073-4628-9E68-FFE1BE8C1084] (reporting strategy default)>
+2026-12-01 16:15:21.799 Df X2M1B[6596:63f1] [com.apple.network:activity] Set activity <nw_activity 50:1 [930A9DA0-5F0A-41BE-BE2E-B1D626FD38B0] (reporting strategy default)> as the global parent
+2026-12-01 16:15:21.800 Df X2M1B[6596:63f1] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-01 16:15:21.800 Df X2M1B[6596:63f1] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-01 16:15:21.801 Df X2M1B[6596:63f1] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-01 16:15:21.803 Df X2M1B[6596:63f1] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-01 16:15:21.803 Df X2M1B[6596:63f1] [com.apple.UIKit:EventDeferring] [0x600002908e70] Scene target of event deferring environments did update: scene: 0x10c40d0d0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-01 16:15:21.803 Df X2M1B[6596:63f1] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10c40d0d0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Adev.pcnojit.m1b-default
+2026-12-01 16:15:21.838 Df X2M1B[6596:63f1] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCController 0x600003d0c3c0 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x60000025e820 'Generic Keyboard'>
+)}
+2026-12-01 16:15:21.839 Df X2M1B[6596:63f1] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-01 16:15:21.839 Df X2M1B[6596:63f1] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x600003d0c3c0 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x60000025e820 'Generic Keyboard'>
+)}
+2026-12-01 16:15:21.840 Df X2M1B[6596:63f1] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCController 0x600003d0c3c0 'MFi'/'Gamepad'>,
+    <GCKeyboard 0x60000025e820 'Generic Keyboard'>
+)}
+2026-12-01 16:15:21.840 A  X2M1B[6596:63f1] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-01 16:15:21.865 Df X2M1B[6596:6410] [com.apple.calls.callkit:Default] Call host has no calls
+2026-12-01 16:15:22.012 Df X2M1B[6596:63f1] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-01 16:15:22.113 Df X2M1B[6596:63f1] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:dev.pcnojit.m1b-default  persistentID: A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D
+2026-12-01 16:15:22.116 Df X2M1B[6596:63f1] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c40d0d0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D)
+2026-12-01 16:15:22.145 Df X2M1B[6596:63f1] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10c40d0d0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D)
+2026-12-01 16:15:22.145 Df X2M1B[6596:63f1] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:dev.pcnojit.m1b-default  persistentID: A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D
+2026-12-01 16:15:22.145 Df X2M1B[6596:63f1] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-01 16:15:22.145 Df X2M1B[6596:63f1] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-01 16:15:22.146 Df X2M1B[6596:63f1] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-01 16:15:22.146 A  X2M1B[6596:63f1] (GameController) Notify ApplicationDidBecomeActive
+2026-12-01 16:15:22.149 Df X2M1B[6596:63f1] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:dev.pcnojit.m1b-default  persistentID: A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D
+2026-12-01 16:15:22.150 Df X2M1B[6596:63f1] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-01 16:15:22.151 Df X2M1B[6596:63f1] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:dev.pcnojit.m1b-default  persistentID: A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D
+2026-12-01 16:15:22.152 Df X2M1B[6596:63f1] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-01 16:15:22.155 Df X2M1B[6596:63f1] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-01 16:15:22.188 Df X2M1B[6596:63f1] [com.apple.network:activity] <nw_activity 50:1 [930A9DA0-5F0A-41BE-BE2E-B1D626FD38B0] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4698ms
+2026-12-01 16:15:22.188 Df X2M1B[6596:63f1] [com.apple.network:activity] <nw_activity 50:2 [7F9A19D6-4073-4628-9E68-FFE1BE8C1084] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 4698ms
+2026-12-01 16:15:22.188 Df X2M1B[6596:63f1] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [930A9DA0-5F0A-41BE-BE2E-B1D626FD38B0] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-01 16:15:22.189 Df X2M1B[6596:63f1] [com.apple.network:activity] Unset the global parent activity
+2026-12-01 16:15:22.213 A  X2M1B[6596:640c] (RunningBoardServices) didChangeInheritances
+2026-12-01 16:15:22.616 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:22.616 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:30.745 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:30.944 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:31.028 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:31.304 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:32.470 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:32.669 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:32.737 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:32.958 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:33.158 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:33.187 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:33.213 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:33.701 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:34.590 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:34.593 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:34.595 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:34.712 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:34.941 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:38.007 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:38.344 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:38.646 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:38.806 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:38.940 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:39.608 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:39.732 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:39.957 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:39.997 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:40.025 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:40.080 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:41.652 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:43.579 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:43.580 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:43.604 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:46.347 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:15:48.549 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:01.537 Df X2M1B[6596:640d] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
+2026-12-01 16:16:03.538 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:04.021 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:05.262 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:09.982 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:13.425 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:14.242 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:14.351 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:16.252 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:16.472 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:18.901 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:18.985 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:20.065 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:20.264 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:20.518 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:22.203 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:22.612 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:22.833 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:23.643 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:24.692 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:28.699 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:28.878 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:28.917 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:29.110 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:29.137 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:30.395 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:30.473 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:31.550 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:31.960 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:32.010 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:32.617 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:35.118 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:35.576 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:38.699 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:39.722 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:39.935 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:41.675 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:46.193 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:46.573 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:46.631 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:47.174 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:50.120 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:50.173 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:50.215 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:52.697 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:52.876 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:52.980 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:53.082 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:53.400 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:53.566 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:54.427 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:54.482 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:54.844 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:57.570 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:58.408 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:58.920 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:58.944 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:16:59.329 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:03.563 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:03.822 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:03.897 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:04.147 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:04.199 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:04.260 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:04.503 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:04.579 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:05.279 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:07.565 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:08.234 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:09.062 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:10.660 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:10.915 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:10.980 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:11.056 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:11.076 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:11.253 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:11.303 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:12.475 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:12.933 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:13.849 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:13.849 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:13.849 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:13.849 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:17:14.628 E  X2M1B[6596:641a] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload

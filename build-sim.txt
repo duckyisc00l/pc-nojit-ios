@@ -1,0 +1,1 @@
+[sim] /Users/runner/work/pc-nojit-ios/pc-nojit-ios/x2ios/build/m1/b/sim/Payload/X2M1B.app

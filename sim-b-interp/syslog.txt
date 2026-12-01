@@ -1,0 +1,200 @@
+2026-12-01 16:18:23.343 Df X2M1B[10137:8c5e] [com.apple.UIKit:EventDeferring] [0x600002906610] Initialized with scene: <UIWindowScene: 0x10aa099c0>; behavior: <_UIEventDeferringBehavior_iOS: 0x600000216060>; availableForProcess: 1, systemShellManagesKeyboardFocus: 1
+2026-12-01 16:18:23.344 Df X2M1B[10137:8c5e] [com.apple.BoardServices:XPCErrors] [C:2] Alloc com.apple.backboard.hid-services.xpc
+2026-12-01 16:18:23.344 Df X2M1B[10137:8c5e] [com.apple.xpc:connection] [0x10aa0c8f0] activating connection: mach=false listener=false peer=false name=(anonymous)
+2026-12-01 16:18:23.347 Df X2M1B[10137:8d37] [com.apple.BackBoard:EventDelivery] BKSHIDEventObserver - connection activation
+2026-12-01 16:18:23.347 Df X2M1B[10137:8c5e] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x6000026101e0; process scope; status: target> was:none
+2026-12-01 16:18:23.347 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to LastOneWins
+2026-12-01 16:18:23.347 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Scene target of keyboard event deferring environment did change: 1; scene: UIWindowScene: 0x10aa099c0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Adev.pcnojit.m1b-default
+2026-12-01 16:18:23.348 Df X2M1B[10137:8c5e] [com.apple.UIKit:EventDeferring] [0x600002906610] Scene target of event deferring environments did update: scene: 0x10aa099c0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-01 16:18:23.348 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10aa099c0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Adev.pcnojit.m1b-default
+2026-12-01 16:18:23.348 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Stack[KeyWindow] 0x600000c07390: Taking no further action for migration from LastOneWins -> SystemShellManaged as there are no scenes
+2026-12-01 16:18:23.348 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Setting default evaluation strategy for UIUserInterfaceIdiomPhone to SystemShellManaged
+2026-12-01 16:18:23.348 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Key window needs update: 0; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10aa099c0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x0; reason: UIWindowScene: 0x10aa099c0: Window scene became target of keyboard environment
+2026-12-01 16:18:23.349 Df X2M1B[10137:8c5e] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10aa099c0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D)
+2026-12-01 16:18:23.350 Df X2M1B[10137:8c5e] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10aa099c0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D)
+2026-12-01 16:18:23.353 F  X2M1B[10137:8c5e] [com.apple.runtime-issues:UIKit App Config] `UIScene` lifecycle will soon be required. Failure to adopt will result in an assert in the future.
+2026-12-01 16:18:23.353 A  X2M1B[10137:8c5e] (libsystem_trace.dylib) Activity for state dumps
+2026-12-01 16:18:23.354 Df X2M1B[10137:8c5e] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10aa099c0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D)
+2026-12-01 16:18:23.354 Df X2M1B[10137:8c5e] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:dev.pcnojit.m1b-default  persistentID: A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D
+2026-12-01 16:18:23.355 Df X2M1B[10137:8c5e] [com.apple.UIKit:Application] Ignoring already applied deactivation reason: 5; deactivation reasons: 1056
+2026-12-01 16:18:23.355 Df X2M1B[10137:8c5e] [com.apple.UIKit:Application] Deactivation reason added: 11; deactivation reasons: 1056 -> 3104; animating application lifecycle event: 1
+2026-12-01 16:18:23.355 Df X2M1B[10137:8c5e] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-01 16:18:23.356 Df X2M1B[10137:8c5e] [com.apple.xpc:connection] [0x10a809520] activating connection: mach=true listener=false peer=false name=com.apple.UIKit.KeyboardManagement.hosted
+2026-12-01 16:18:23.410 Df X2M1B[10137:8d37] [com.apple.xpc:connection] [0x10a90ea60] activating connection: mach=true listener=false peer=false name=com.apple.fontservicesd
+2026-12-01 16:18:23.466 Df X2M1B[10137:8c5e] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UIApplicationSceneDisplaySettings> on FBSSceneSettings
+2026-12-01 16:18:24.314 Df X2M1B[10137:8d44] [com.apple.UIKit:BackgroundTask] Ending background task with UIBackgroundTaskIdentifier: 1
+2026-12-01 16:18:24.314 Df X2M1B[10137:8d44] [com.apple.UIKit:BackgroundTask] Ending task with identifier 1 and description: <_UIBackgroundTaskInfo: 0x600001701c80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 841 (elapsed = 1), _expireHandler: (null)
+2026-12-01 16:18:24.314 Df X2M1B[10137:8d44] [com.apple.UIKit:BackgroundTask] Decrementing reference count for assertion <BKSProcessAssertion: 0x600002104aa0> (used by background task with identifier 1: <_UIBackgroundTaskInfo: 0x600001701c80>: taskID = 1, taskName = Launch Background Task for Coalescing, creationTime = 841 (elapsed = 1))
+2026-12-01 16:18:24.314 Df X2M1B[10137:8d44] [com.apple.UIKit:BackgroundTask] Will invalidate assertion: <BKSProcessAssertion: 0x600002104aa0> for task identifier: 1
+2026-12-01 16:18:30.175 A  X2M1B[10137:8d36] (RunningBoardServices) didChangeInheritances
+2026-12-01 16:18:30.204 Df X2M1B[10137:8c5e] [com.apple.UIKit:Orientation] <UIWindowScene: 0x10aa099c0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D) Scene updated orientation preferences: none -> ( Pu Ll Lr )
+2026-12-01 16:18:30.212 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Key window API is scene-level: YES
+2026-12-01 16:18:30.213 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] UIWindowScene: 0x10aa099c0: Window became key in scene: UIWindow: 0x10a80a000; contextId: 0x932FA049: reason: UIWindowScene: 0x10aa099c0: Window requested to become key in scene: 0x10a80a000
+2026-12-01 16:18:30.213 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Key window needs update: 1; currentKeyWindowScene: 0x0; evaluatedKeyWindowScene: 0x10aa099c0; currentApplicationKeyWindow: 0x0; evaluatedApplicationKeyWindow: 0x10a80a000; reason: UIWindowScene: 0x10aa099c0: Window requested to become key in scene: 0x10a80a000
+2026-12-01 16:18:30.213 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Window did become application key: UIWindow: 0x10a80a000; contextId: 0x932FA049; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Adev.pcnojit.m1b-default
+2026-12-01 16:18:30.213 Df X2M1B[10137:8c5e] [com.apple.UIKit:EventDeferring] [0x600002906610] Begin local event deferring requested for token: 0x600002607a80; environments: 1; reason: UIWindowScene: 0x10aa099c0: Begin event deferring in keyboardFocus for window: 0x10a80a000
+2026-12-01 16:18:30.232 Df X2M1B[10137:8d36] [com.apple.BackBoard:EventDelivery] BKSHIDEventDeliveryManager - connection activation
+2026-12-01 16:18:30.255 Df X2M1B[10137:8d36] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x6000026101e0; token: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Adev.pcnojit.m1b-default; status: ancestor> was:target
+2026-12-01 16:18:31.920 Df X2M1B[10137:8c5e] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.rtdump (0)
+2026-12-01 16:18:32.001 Df X2M1B[10137:8c5e] (CoreAudio)   HALPlugInManagement.cpp:443    HALPlugInManagement::RegisterPlugIns: loading in-process plug-ins
+2026-12-01 16:18:32.002 E  X2M1B[10137:8c5e] [com.apple.CFBundle:plugin] AddInstanceForFactory: No factory registered for id <CFUUID 0x600000254120> F8BB1C28-BAE8-11D6-9C31-00039315CD46
+2026-12-01 16:18:32.080 Df X2M1B[10137:8c5e] [com.apple.coreaudio:as_client] AVAudioSessionImpl_Simulator.mm:111   Set volume on device 48 to 0.60
+2026-12-01 16:18:32.081 Df X2M1B[10137:8c5e] [com.apple.coreaudio:as_client] AVAudioSessionImpl_Simulator.mm:111   Set volume on device 48 to 0.60
+2026-12-01 16:18:32.082 Df X2M1B[10137:8c5e] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:887   Creating DefaultDeviceAggregate
+2026-12-01 16:18:32.205 Df X2M1B[10137:8c5e] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:688   Built valid aggregate 96
+2026-12-01 16:18:32.205 Df X2M1B[10137:8c5e] [com.apple.coreaudio:ddagg]        AggregateDevice.mm:1008  PrimarySessionActiveWithInputEnabled 0 -> 0
+2026-12-01 16:18:32.250 Df X2M1B[10137:8c5e] [com.apple.extensionkit:NSExtension] Class EXGetExtensionClass(void) returning EXConcreteExtension
+2026-12-01 16:18:32.250 Df X2M1B[10137:8c5e] [com.apple.xpc:connection] [0x10aa04080] activating connection: mach=true listener=false peer=false name=com.apple.pluginkit.pkd
+2026-12-01 16:18:32.250 A  X2M1B[10137:8c5e] (PlugInKit) continuous-discovery
+2026-12-01 16:18:32.251 Df X2M1B[10137:8c5e] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026014a0> created discovery driver
+2026-12-01 16:18:32.251 Df X2M1B[10137:8c5e] [com.apple.PlugInKit:discovery] [d 15270FFF-0C35-4111-AE49-C6F06CBF79CD] <PKHost:0x600001728300> Beginning discovery for flags: 0, point: com.apple.AudioUnit
+2026-12-01 16:18:32.257 Df X2M1B[10137:8d44] [com.apple.PlugInKit:discovery] [d 15270FFF-0C35-4111-AE49-C6F06CBF79CD] <PKHost:0x600001728300> Completed discovery. Final # of matches: 0
+2026-12-01 16:18:32.257 Df X2M1B[10137:8d26] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026014a0> delivering update to host (0 plugins)
+2026-12-01 16:18:32.257 A  X2M1B[10137:8d26] (ExtensionFoundation) discovering extensions
+2026-12-01 16:18:32.258 Df X2M1B[10137:8d26] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit";
+}, extensionSet {(
+)}
+2026-12-01 16:18:32.258 Df X2M1B[10137:8d26] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026014a0> installing watchers for continuous discovery
+2026-12-01 16:18:32.258 A  X2M1B[10137:8c5e] (PlugInKit) continuous-discovery
+2026-12-01 16:18:32.259 Df X2M1B[10137:8c5e] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026131e0> created discovery driver
+2026-12-01 16:18:32.260 Df X2M1B[10137:8c5e] [com.apple.PlugInKit:discovery] [d 0E6F7624-C052-43FF-B44E-558BED26741D] <PKHost:0x600001728300> Beginning discovery for flags: 0, point: com.apple.AudioUnit-UI
+2026-12-01 16:18:32.264 Df X2M1B[10137:8d26] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsregistered in this process
+2026-12-01 16:18:32.265 Df X2M1B[10137:8d30] [com.apple.PlugInKit:discovery] [d 0E6F7624-C052-43FF-B44E-558BED26741D] <PKHost:0x600001728300> Completed discovery. Final # of matches: 0
+2026-12-01 16:18:32.266 Df X2M1B[10137:8d26] [com.apple.xpc:connection] [0x109607010] activating connection: mach=true listener=false peer=false name=com.apple.distributed_notifications@1v3
+2026-12-01 16:18:32.267 Df X2M1B[10137:8d30] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026131e0> delivering update to host (0 plugins)
+2026-12-01 16:18:32.268 Df X2M1B[10137:8d26] [com.apple.launchservices:appinstallation] registering for distributed notification com.apple.LaunchServices.pluginsunregistered in this process
+2026-12-01 16:18:32.270 A  X2M1B[10137:8d30] (ExtensionFoundation) discovering extensions
+2026-12-01 16:18:32.273 Df X2M1B[10137:8d30] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-UI";
+}, extensionSet {(
+)}
+2026-12-01 16:18:32.274 Df X2M1B[10137:8d2f] (libAudioDSP.dylib) cannot migrate AudioUnit assets for current process
+2026-12-01 16:18:32.283 A  X2M1B[10137:8c5e] (PlugInKit) continuous-discovery
+2026-12-01 16:18:32.283 Df X2M1B[10137:8c5e] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002609800> created discovery driver
+2026-12-01 16:18:32.283 Df X2M1B[10137:8c5e] [com.apple.PlugInKit:discovery] [d 466EF440-2514-4D91-8EBC-DABC2E146121] <PKHost:0x600001728300> Beginning discovery for flags: 0, point: com.apple.AudioUnit-Speech
+2026-12-01 16:18:32.284 Df X2M1B[10137:8d30] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x6000026131e0> installing watchers for continuous discovery
+2026-12-01 16:18:32.285 Df X2M1B[10137:8d26] [com.apple.launchservices:progress] Establishing xpc connection to lsd
+2026-12-01 16:18:32.285 Df X2M1B[10137:8d26] [com.apple.xpc:connection] [0x10a913e40] activating connection: mach=true listener=false peer=false name=com.apple.lsd.xpc
+2026-12-01 16:18:32.287 Df X2M1B[10137:8d44] [com.apple.launchservices:progress] Received LSWorkspaceObserverPing, xpc connection established
+2026-12-01 16:18:32.291 Df X2M1B[10137:8d44] [com.apple.PlugInKit:discovery] [d 466EF440-2514-4D91-8EBC-DABC2E146121] <PKHost:0x600001728300> Completed discovery. Final # of matches: 4
+2026-12-01 16:18:32.292 Df X2M1B[10137:8d30] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002609800> delivering update to host (4 plugins)
+2026-12-01 16:18:32.292 A  X2M1B[10137:8d30] (ExtensionFoundation) discovering extensions
+2026-12-01 16:18:32.296 Df X2M1B[10137:8d30] [com.apple.xpc:connection] [0x10aa06190] activating connection: mach=true listener=false peer=false name=com.apple.lsd.mapdb
+2026-12-01 16:18:32.303 Df X2M1B[10137:8d30] [com.apple.extensionkit:NSExtension] discovered extensions: attributes {
+    NSExtensionPointName = "com.apple.AudioUnit-Speech";
+}, extensionSet {(
+    <EXConcreteExtension: 0x6000039ba220> {id = com.apple.texttospeech.SiriAUSP},
+    <EXConcreteExtension: 0x600003961040> {id = com.apple.ax.MauiTTSSupport.MauiAUSP},
+    <EXConcreteExtension: 0x6000039b62f0> {id = com.apple.speech.MacinTalkFramework.MacinTalkAUSP},
+    <EXConcreteExtension: 0x6000039a9040> {id = com.apple.ax.KonaTTSSupport.KonaSynthesizer}
+)}
+2026-12-01 16:18:32.303 Df X2M1B[10137:8d30] [com.apple.PlugInKit:discovery] <PKDiscoveryDriver:0x600002609800> installing watchers for continuous discovery
+2026-12-01 16:18:32.315 Df X2M1B[10137:8c5e] [com.apple.coreaudio:aurioc]            AURemoteIO.cpp:1130  AURemoteIO@0x10b80c040: set kAudioOutputUnitProperty_OutputChannelLayout.  Layout = tag=0x0, 0 channel descriptions [], err = 0
+2026-12-01 16:18:32.365 Df X2M1B[10137:8d44] [com.apple.coreaudio:aqme]           AQMixEngine.cpp:733   AQMEDevice (0x10a80fc08) has neither a defaultOutStreamClient nor a defaultInStreamClient
+2026-12-01 16:18:32.368 Df X2M1B[10137:8d44] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:226   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-01 16:18:32.368 Df X2M1B[10137:8d44] [com.apple.coreaudio:EnhanceDialogueProcessor] EnhanceDialogueProcessor.cpp:226   EnhanceDialogueProcessor() - Product does not support Enhance Dialogue
+2026-12-01 16:18:32.368 Df X2M1B[10137:8d44] [com.apple.coreaudio:AudioConverter]        ACv2Workarounds.mm:51    dev.pcnojit.m1b: fix84702776_86723525_86479548_89800354_SinglePacketDesc: false
+2026-12-01 16:18:32.370 Df X2M1B[10137:8d44] [com.apple.audio.caulk:alloc] Registered notify signal com.apple.caulk.alloc.audiodump (0)
+2026-12-01 16:18:32.370 Df X2M1B[10137:8d44] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c1dbf0, from  2 ch,  44100 Hz, Float32, deinterleaved to  2 ch,  44100 Hz, Float32, interleaved
+2026-12-01 16:18:32.373 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <RemoteIOClient@0x10a044e00(@0x10a045018); output; [10137]> is NOT Now Playing eligible
+2026-12-01 16:18:32.374 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1872  rio@0x10a045018 spatialization disabled.  layout = tag=0x0, 0 channel descriptions [], format =  2 ch,  48000 Hz, Float32, interleaved
+2026-12-01 16:18:38.618 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aqme]          RemoteIOServer.h:101   rio@0x10a044e00 Got output layout from io node or spatialized client: tag=0x0, 2 channel descriptions [L, R]
+2026-12-01 16:18:38.655 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1581  SetLoudnessFromLM(): ->
+2026-12-01 16:18:38.661 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1620  SetLoudnessFromLM(): is CoreAudioServices/LoudnessManager enabled? yes
+2026-12-01 16:18:38.668 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1623  SetLoudnessFromLM(): is CoreAudioServices/LoudnessManagerV2 enabled? yes
+2026-12-01 16:18:38.668 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1626  SetLoudnessFromLM(): is CoreAudioServices/lm-disable-hardware-check on? no
+2026-12-01 16:18:38.671 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1629  SetLoudnessFromLM(): is hardware supported? no
+2026-12-01 16:18:38.671 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aurios]        RemoteIOServer.cpp:1641  SetLoudnessFromLM(): hardware not supported, Loudness Manager disabled
+2026-12-01 16:18:38.679 Df X2M1B[10137:8c5e] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1067  Created a new in process converter -> 0x600000c1e430, from  2 ch,  48000 Hz, Float32, interleaved to  2 ch,  44100 Hz, Float32, deinterleaved
+2026-12-01 16:18:38.680 Df X2M1B[10137:8c5e] [com.apple.coreaudio:AudioConverter]        AudioConverter.cpp:1317  AudioConverter -> 0x600000c1e430: The in-process GetProperty call returned 1886547824 for property 1936876385 with size 4.
+2026-12-01 16:18:38.680 Df X2M1B[10137:8d2f] [com.apple.coreaudio:SpatialMgr] SpatializationManager.cpp:1459  Could not load preset file, invalid model/product name!
+2026-12-01 16:18:38.680 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aqme]        MEMixerChannel.cpp:3254  2-channel audiovisual content is NOT eligible for spatialization
+2026-12-01 16:18:38.682 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <CA_UISoundClientBase@0x10a80c910>; running count now 1
+2026-12-01 16:18:38.683 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2849  FetchAndLogFrameSize starting IO deviceID=96, frame size is 512
+2026-12-01 16:18:38.687 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2655  aqmeio@0x10b843018: set input stream usage to 0 on device 96, err = 0
+2026-12-01 16:18:38.736 Df X2M1B[10137:8d2f] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:2818  aqmeio@0x10b843018, device 96 (iOSSimulatorAudioDevice-10137-0), AudioDeviceStart (err 0)
+2026-12-01 16:18:38.750 Df X2M1B[10137:8c5e] [com.apple.coreaudio:aurioc]            AURemoteIO.cpp:1666  Starting AURemoteIO(0x10b80c040)
+output client:  2 ch,  48000 Hz, Float32, interleaved, output HW:  2 ch,  44100 Hz, Float32, deinterleaved
+input client:   2 ch,      0 Hz, Int16, interleaved, input HW:   2 ch,      0 Hz, Int16, interleaved
+2026-12-01 16:18:38.750 Df X2M1B[10137:8d44] [com.apple.coreaudio:aqme]            AQMEIO_HAL.cpp:1079  fetched workgroup 0x6000017106c0
+2026-12-01 16:18:38.751 Df X2M1B[10137:8d44] [com.apple.coreaudio:auext]        AUOOPWorkgroups.mm:30    AUOOPWorkgroupManager: AddRemoteIOWorkgroup called with token 41521155.
+2026-12-01 16:18:38.751 Df X2M1B[10137:8d44] [com.apple.coreaudio:auext]        AUOOPWorkgroups.mm:66    AUOOPWorkgroupManager: mutating workgroups.
+2026-12-01 16:18:38.751 Df X2M1B[10137:8c5e] [com.apple.coreaudio:aurioc]            AURemoteIO.cpp:1727  workgroup port 0x4c17
+2026-12-01 16:18:38.752 Df X2M1B[10137:92c3] [com.apple.coreaudio:auext]        AUOOPWorkgroups.mm:30    AUOOPWorkgroupManager: AddRemoteIOWorkgroup called with token 41521154.
+2026-12-01 16:18:38.752 Df X2M1B[10137:92c3] [com.apple.coreaudio:auext]        AUOOPWorkgroups.mm:66    AUOOPWorkgroupManager: mutating workgroups.
+2026-12-01 16:18:38.752 Df X2M1B[10137:8d44] [com.apple.coreaudio:aqme]              AQIONode.cpp:693   client <RemoteIOClient@0x10a044e00(@0x10a045018); output; [10137]> is NOT Now Playing eligible
+2026-12-01 16:18:38.753 Df X2M1B[10137:8d44] [com.apple.coreaudio:aqme]  MEDeviceStreamClient.cpp:245   AQME Default-InputOutput: client starting: <RemoteIOClient@0x10a044e00(@0x10a045018); output; [10137]>; running count now 2
+2026-12-01 16:18:40.912 Df X2M1B[10137:8c5e] [com.apple.gamecontroller:Session] Creating the shared game controller session...
+2026-12-01 16:18:42.307 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:42.344 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:42.375 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:42.472 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:42.600 Df X2M1B[10137:8c5e] [com.apple.BackBoard:EventDelivery] policyStatus:<BKSHIDEventDeliveryPolicyObserver: 0x600002611ec0; process scope; status: target> was:none
+2026-12-01 16:18:42.600 A  X2M1B[10137:8c5e] (GameController) [GCDeviceSession] Activate
+2026-12-01 16:18:42.615 Df X2M1B[10137:8c5e] [com.apple.UIKit:Application] Deactivation reason removed: 10; deactivation reasons: 3104 -> 2080; animating application lifecycle event: 1
+2026-12-01 16:18:42.616 Df X2M1B[10137:8c5e] [com.apple.UIKit:Application] Deactivation reason added: 12; deactivation reasons: 2080 -> 6176; animating application lifecycle event: 1
+2026-12-01 16:18:42.616 Df X2M1B[10137:8c5e] [com.apple.UIKit:Application] Deactivation reason removed: 11; deactivation reasons: 6176 -> 4128; animating application lifecycle event: 1
+2026-12-01 16:18:42.616 Df X2M1B[10137:8c5e] [com.apple.FrontBoard:SceneExtension] Realizing settings extension <_UISceneIntelligenceSupportSettings> on FBSSceneSettings
+2026-12-01 16:18:42.618 Df X2M1B[10137:8d24] [com.apple.UIIntelligenceSupport:xpc] establishing connection to agent
+2026-12-01 16:18:42.619 Df X2M1B[10137:8d24] [com.apple.xpc:session] [0x600002115d10] Session created.
+2026-12-01 16:18:42.619 Df X2M1B[10137:8d24] [com.apple.xpc:session] [0x600002115d10] Session created from connection [0x10a8271f0]
+2026-12-01 16:18:42.619 Df X2M1B[10137:8d24] [com.apple.xpc:connection] [0x10a8271f0] activating connection: mach=true listener=false peer=false name=com.apple.uiintelligencesupport.agent
+2026-12-01 16:18:42.619 Df X2M1B[10137:8d24] [com.apple.xpc:session] [0x600002115d10] Session activated
+2026-12-01 16:18:42.622 Df X2M1B[10137:8c5e] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10aa099c0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D)
+2026-12-01 16:18:42.692 A  X2M1B[10137:8d2f] (RunningBoardServices) didChangeInheritances
+2026-12-01 16:18:42.709 A  X2M1B[10137:8d24] (RunningBoardServices) didChangeInheritances
+2026-12-01 16:18:42.815 A  X2M1B[10137:8d24] (RunningBoardServices) didChangeInheritances
+2026-12-01 16:18:44.581 Df X2M1B[10137:8c5e] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:1 [FC389B58-5209-434F-AAB2-16E8B995C76B] (reporting strategy default)>
+2026-12-01 16:18:44.581 Df X2M1B[10137:8c5e] [com.apple.network:activity] Create activity from XPC object <nw_activity 50:2 [520C4A4F-0D98-4054-8A40-AFC60E6938FF] (reporting strategy default)>
+2026-12-01 16:18:44.581 Df X2M1B[10137:8c5e] [com.apple.network:activity] Set activity <nw_activity 50:1 [FC389B58-5209-434F-AAB2-16E8B995C76B] (reporting strategy default)> as the global parent
+2026-12-01 16:18:44.582 Df X2M1B[10137:8c5e] [com.apple.UIKit:EventBus] Event Timing Profile for Touch: not found, path="/System/Library/EventTimingProfiles/Sim.Touch.plist"
+2026-12-01 16:18:44.582 Df X2M1B[10137:8c5e] [com.apple.UIKit:EventBus] Event Timing Profile for Pencil: not found, path="/System/Library/EventTimingProfiles/Sim.Pencil.plist"
+2026-12-01 16:18:44.582 Df X2M1B[10137:8c5e] [com.apple.UIKit:UpdateScheduler] Target list changed: <CADisplay:LCD PurpleMain>
+2026-12-01 16:18:44.583 Df X2M1B[10137:8c5e] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:dev.pcnojit.m1b-default  persistentID: A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D
+2026-12-01 16:18:44.584 Df X2M1B[10137:8c5e] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10aa099c0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D)
+2026-12-01 16:18:44.585 Df X2M1B[10137:8c5e] [com.apple.Accessibility:AXCommon] Read Per-App on Init: Smart invert = (null)
+2026-12-01 16:18:44.585 Df X2M1B[10137:8c5e] [com.apple.UIKit:EventDeferring] [0x600002906610] Scene target of event deferring environments did update: scene: 0x10aa099c0; current systemShellManagesKeyboardFocus: 1; systemShellManagesKeyboardFocusForScene: 1; eligibleForRecordRemoval: 1;
+2026-12-01 16:18:44.585 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyWindow] Scene became target of keyboard event deferring environment: UIWindowScene: 0x10aa099c0; scene identity: com.apple.frontboard.systemappservices/FBSceneManager:sceneID%3Adev.pcnojit.m1b-default
+2026-12-01 16:18:46.029 Df X2M1B[10137:8c5e] [com.apple.gamecontroller:Session] Connected devices changed (2 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x60000025a660 'Generic Keyboard'>,
+    <GCController 0x600003d04780 'MFi'/'Gamepad'>
+)}
+2026-12-01 16:18:46.030 Df X2M1B[10137:8c5e] [com.apple.CoreAnalytics:client] No XPC connection in Simulator
+2026-12-01 16:18:46.030 Df X2M1B[10137:8c5e] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x60000025a660 'Generic Keyboard'>,
+    <GCController 0x600003d04780 'MFi'/'Gamepad'>
+)}
+2026-12-01 16:18:46.030 Df X2M1B[10137:8c5e] [com.apple.gamecontroller:Session] Connected devices changed (0 added, 0 removed) -> [2] {(
+    <GCKeyboard 0x60000025a660 'Generic Keyboard'>,
+    <GCController 0x600003d04780 'MFi'/'Gamepad'>
+)}
+2026-12-01 16:18:46.030 A  X2M1B[10137:8c5e] (GameControllerFoundation) [HID Event System Client] Activate
+2026-12-01 16:18:46.048 Df X2M1B[10137:8c5e] [PrototypeTools:domain] Not observing PTDefaults on customer install.
+2026-12-01 16:18:46.048 Df X2M1B[10137:8d24] [com.apple.calls.callkit:Default] Call host has no calls
+2026-12-01 16:18:47.011 Df X2M1B[10137:8c5e] [com.apple.UIKit:InterfaceStyle] Not push traits update to screen for new style 1, <UIWindowScene: 0x10aa099c0> (A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D)
+2026-12-01 16:18:47.011 Df X2M1B[10137:8c5e] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:dev.pcnojit.m1b-default  persistentID: A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D
+2026-12-01 16:18:47.012 Df X2M1B[10137:8c5e] [com.apple.UIKit:Application] Deactivation reason removed: 12; deactivation reasons: 4128 -> 32; animating application lifecycle event: 1
+2026-12-01 16:18:47.012 Df X2M1B[10137:8c5e] [com.apple.KeyboardArbiter:Client] Send setDeactivating: N (-DeactivationReason:SuspendedEventsOnly)
+2026-12-01 16:18:47.012 Df X2M1B[10137:8c5e] [com.apple.UIKit:Application] Deactivation reason removed: 5; deactivation reasons: 32 -> 0; animating application lifecycle event: 0
+2026-12-01 16:18:47.013 A  X2M1B[10137:8c5e] (GameController) Notify ApplicationDidBecomeActive
+2026-12-01 16:18:47.030 Df X2M1B[10137:8c5e] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:dev.pcnojit.m1b-default  persistentID: A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D
+2026-12-01 16:18:47.037 Df X2M1B[10137:8c5e] [com.apple.KeyboardArbiter:Client] startConnection
+2026-12-01 16:18:47.055 Df X2M1B[10137:8c5e] [com.apple.UIKit:AppLifecycle] sceneOfRecord: sceneID: sceneID:dev.pcnojit.m1b-default  persistentID: A46A98FE-8DBA-4142-9EE4-ABA32B1DEF8D
+2026-12-01 16:18:47.058 Df X2M1B[10137:8c5e] [com.apple.KeyboardArbiter:Client] handleKeyboardChange: set currentKeyboard:N (wasKeyboard:N)
+2026-12-01 16:18:47.061 Df X2M1B[10137:8c5e] [com.apple.UIKit:KeyboardArbiterClientLog] isWritingToolsHandlingKeyboardTracking:Y (WT ready:Y, Arbiter ready:Y)
+2026-12-01 16:18:47.095 Df X2M1B[10137:8c5e] [com.apple.network:activity] <nw_activity 50:1 [FC389B58-5209-434F-AAB2-16E8B995C76B] (global parent) (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 30093ms
+2026-12-01 16:18:47.095 Df X2M1B[10137:8c5e] [com.apple.network:activity] <nw_activity 50:2 [520C4A4F-0D98-4054-8A40-AFC60E6938FF] (reporting strategy default) complete (reason success)> complete with reason 2 (success), duration 30093ms
+2026-12-01 16:18:47.095 Df X2M1B[10137:8c5e] [com.apple.network:activity] Unsetting the global parent activity <nw_activity 50:1 [FC389B58-5209-434F-AAB2-16E8B995C76B] (global parent) (reporting strategy default) complete (reason success)>
+2026-12-01 16:18:47.095 Df X2M1B[10137:8c5e] [com.apple.network:activity] Unset the global parent activity
+2026-12-01 16:18:47.204 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:47.249 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:47.705 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:47.842 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:51.005 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:51.331 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:51.362 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:51.694 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:51.982 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:52.400 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload
+2026-12-01 16:18:52.413 E  X2M1B[10137:91ef] [com.apple.coreaudio:AMCP]          HALC_ProxyIOContext.cpp:1623  HALC_ProxyIOContext::IOWorkLoop: skipping cycle due to overload

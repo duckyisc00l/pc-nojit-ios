@@ -1,0 +1,32 @@
+x2 launcher: X2_PERF_OVERLAY=fps
+x2 launcher: X2_STATUS_BAR=0
+x2 launcher: X2_VIRTUAL_PAD=1
+x2 launcher: X2_AUDIO_BACKEND=coreaudio
+x2 audio: RemoteIO hardware=48000 Hz IO buffer=10.0 ms
+x2: virtual pad overlay (Xbox layout)
+x2 interp: running 0x140001740 (not translated)
+x2 interp: running 0x1400014f0 (not translated)
+x2 interp: running 0x140001330 (not translated)
+x2 interp: running 0x140001020 (not translated)
+x2 interp: running 0x140001220 (not translated)
+x2 interp: running 0x1400012d0 (not translated)
+x2 interp: running 0x140001010 (not translated)
+x2: followed linker thunk 0x1400018d0
+x2: followed linker thunk 0x1400018c0
+x2 interp: running 0x140001790 (not translated)
+x2: followed linker thunk 0x1400018d0
+x2: followed linker thunk 0x1400018c0
+x2: followed linker thunk 0x1400018d0
+x2: followed linker thunk 0x1400018c0
+x2: followed linker thunk 0x1400018d0
+x2: followed linker thunk 0x1400018c0
+x2 interp: running 0x1400010d0 (not translated)
+x2 interp: running 0x140001820 (not translated)
+x2 interp: running 0x140001866 (not translated)
+x2 interp: running 0x140001894 (not translated)
+x2 interp: running 0x140001080 (not translated)
+x2 interp: running 0x1400017d0 (not translated)
+x2 interp: running 0x1400017f3 (not translated)
+x2 interp: running 0x1400014b0 (not translated)
+x2 interp: running 0x140001150 (not translated)
+x2 interp: running 0x140001260 (not translated)
