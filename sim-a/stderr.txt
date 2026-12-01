@@ -1,0 +1,6 @@
+x2 launcher: X2_PERF_OVERLAY=fps
+x2 launcher: X2_STATUS_BAR=0
+x2 launcher: X2_VIRTUAL_PAD=1
+x2 launcher: X2_AUDIO_BACKEND=coreaudio
+x2 audio: RemoteIO hardware=48000 Hz IO buffer=10.0 ms
+x2: virtual pad overlay (Xbox layout)
