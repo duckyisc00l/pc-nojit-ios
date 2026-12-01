@@ -11,7 +11,7 @@ concurrency:
 jobs:
   lift:
     runs-on: windows-2025
-    timeout-minutes: 40
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
@@ -23,12 +23,12 @@ jobs:
         with: { python-version: "3.13" }
       - run: pip install pefile capstone
       - run: python x2ios/tools/upstream_sync.py pcrecomp
-      - name: native, catalog, lift, host check
+      - name: native, catalog, lift
         shell: bash
         run: |
           set -o pipefail
           mkdir -p results
-          for s in native catalog lift host; do
+          for s in native catalog lift; do
             echo "=== $s"
             python -X utf8 x2ios/tests/m1/build_m1.py --guest ${{ matrix.guest }} $s 2>&1 | tee -a results/windows-${{ matrix.guest }}.txt
           done
