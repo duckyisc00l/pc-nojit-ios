@@ -64,12 +64,12 @@ jobs:
           name: lifted-${{ matrix.guest }}
           path: x2ios/build/m1/${{ matrix.guest }}
       - name: build for the Simulator
-        run: python ci/mac_ios.py x2ios/build/m1/${{ matrix.guest }} sim ${{ matrix.app }} ${{ matrix.bundle }} x2ios/tests/m1 2>&1 | tee build-sim.txt
+        run: set -o pipefail; python ci/mac_ios.py x2ios/build/m1/${{ matrix.guest }} sim ${{ matrix.app }} ${{ matrix.bundle }} x2ios/tests/m1 2>&1 | tee build-sim.txt
       - name: run in the Simulator
         continue-on-error: true
         run: bash ci/sim_run.sh x2ios/build/m1/${{ matrix.guest }}/sim/Payload/${{ matrix.app }}.app ${{ matrix.bundle }} results/sim-${{ matrix.guest }} 120
       - name: build the iPhone IPA (unsigned)
-        run: python ci/mac_ios.py x2ios/build/m1/${{ matrix.guest }} device ${{ matrix.app }} ${{ matrix.bundle }} x2ios/tests/m1 2>&1 | tee build-device.txt
+        run: set -o pipefail; python ci/mac_ios.py x2ios/build/m1/${{ matrix.guest }} device ${{ matrix.app }} ${{ matrix.bundle }} x2ios/tests/m1 2>&1 | tee build-device.txt
       - name: publish results to branch r-m1-${{ matrix.guest }}
         if: always()
         run: |

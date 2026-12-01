@@ -15,7 +15,7 @@ for rt in sorted(d, reverse=True):
 echo "device $UDID"
 xcrun simctl boot "$UDID" 2>/dev/null; xcrun simctl bootstatus "$UDID" -b
 sleep 15
-xcrun simctl install "$UDID" "$APP" || { echo "INSTALL FAILED" > "$OUT/sim.md"; exit 0; }
+xcrun simctl install "$UDID" "$APP" 2> "$OUT/install-err.txt" || { { echo "INSTALL FAILED"; cat "$OUT/install-err.txt"; } > "$OUT/sim.md"; cat "$OUT/sim.md"; exit 0; }
 xcrun simctl launch --stdout="$PWD/$OUT/stdout.txt" --stderr="$PWD/$OUT/stderr.txt" "$UDID" "$BID" | tee "$OUT/launch.txt"
 DATA=$(xcrun simctl get_app_container "$UDID" "$BID" data)
 for i in $(seq 1 "$SECS"); do

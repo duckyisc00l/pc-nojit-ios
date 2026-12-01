@@ -1777,8 +1777,12 @@ static int present(void *handle, uint32_t interval)
             [encoder drawPrimitives:MTLPrimitiveTypeTriangle vertexStart:0 vertexCount:3];
             [encoder endEncoding];
         }
+#if TARGET_OS_SIMULATOR
+        (void)interval; [cmd presentDrawable:drawable];   /* pc-nojit-ios: not available in the Simulator */
+#else
         if (interval) [cmd presentDrawable:drawable afterMinimumDuration:(double)interval/60.0];
         else [cmd presentDrawable:drawable];
+#endif
         if (!flush(NO, X2_SYNC_PRESENT)) return 0;
         /* Keep at most two frames queued ahead of the GPU.  X2_FRAMES_IN_FLIGHT=1
          * (diagnostic) waits for each frame before the next starts: content
