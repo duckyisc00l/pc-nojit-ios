@@ -119,6 +119,22 @@ static void default_unresolved(CPU *c, uint64_t target)
 
 void (*x2_unresolved_hook)(CPU *c, uint64_t target) = default_unresolved;
 
+/* pc-nojit-ios: X2_INTERP_FORCE=1 sends every guest function to the
+ * interpreter (runtime/interp), to test it against the translated build. */
+int x2_interp_force;
+static void (*lookup_in_module(uint64_t target, int *inside))(CPU *);
+
+/* pc-nojit-ios: what an address is, for the interpreter.  1: a lifted entry,
+ * 2: code inside a loaded module that is not lifted (or force mode), 0: anything
+ * else (HLE and host-function addresses, unknown). */
+int x2_rt_classify(uint64_t target)
+{
+    int inside = 0;
+    void (*fn)(CPU *) = lookup_in_module(target, &inside);
+    if (!inside) return 0;
+    return fn && !x2_interp_force ? 1 : 2;
+}
+
 static int ieq(const char *a, const char *b)
 {
     for (; *a && *b; a++, b++) {
@@ -1085,6 +1101,20 @@ static X2_DISPATCH_SLOW void dispatch_hostfn(CPU *c, uint64_t target)
     if (tr) fprintf(stderr, " -> %#llx\n", (unsigned long long)c->rax);
 }
 
+static void (*lookup_in_module(uint64_t target, int *inside))(CPU *)
+{
+    for (uint32_t i = 0; i < g_module_count; i++) {
+        const loaded_module *m = &g_modules[i];
+        uint64_t base = (uint64_t)(uintptr_t)m->image.base;
+        if (target >= base && target - base < m->image.size) {
+            *inside = 1;
+            return m->code ? m->code->lookup(target) : lookup(target);
+        }
+    }
+    *inside = 0;
+    return NULL;
+}
+
 static X2_DISPATCH_SLOW void dispatch_slow(CPU *c, uint64_t target)
 {
     t_cpu = c;
@@ -1138,6 +1168,7 @@ static X2_DISPATCH_SLOW void dispatch_slow(CPU *c, uint64_t target)
             break;
         }
     }
+    if (fn && x2_interp_force && x2_unresolved_hook != default_unresolved) fn = NULL;   /* pc-nojit-ios test mode */
     if (fn) {
         dcache_put(target, fn);
         int ph = g_nprobe != 0 && probe_hit(target);

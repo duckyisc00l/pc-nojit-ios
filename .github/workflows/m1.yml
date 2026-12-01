@@ -64,6 +64,14 @@ jobs:
     timeout-minutes: 60
     env:
       X2_SIM_ARCH: x86_64
+      # the no-JIT interpreter fallback and its decoder (Zydis, MIT)
+      X2_EXTRA_SRCS: >-
+        x2ios/runtime/interp/x2_interp.c
+        third_party/zydis/src/Decoder.c third_party/zydis/src/DecoderData.c third_party/zydis/src/SharedData.c
+        third_party/zydis/src/Register.c third_party/zydis/src/Mnemonic.c third_party/zydis/src/Utils.c
+        third_party/zydis/src/Zydis.c third_party/zydis/src/MetaInfo.c third_party/zydis/src/Segment.c
+      X2_EXTRA_INCS: third_party/zydis/include third_party/zycore/include third_party/zydis/src
+      X2_DEFINES: ZYDIS_STATIC_BUILD ZYCORE_STATIC_BUILD ZYDIS_DISABLE_ENCODER ZYDIS_DISABLE_FORMATTER
     strategy:
       fail-fast: false
       matrix:
@@ -86,6 +94,11 @@ jobs:
         env:
           SIM_ENV: X2_GFX_BACKEND=none
         run: bash ci/sim_run.sh x2ios/build/m1/${{ matrix.guest }}/sim/Payload/${{ matrix.app }}.app ${{ matrix.bundle }} results/sim-${{ matrix.guest }} 120
+      - name: run in the Simulator with every function interpreted (no JIT fallback test)
+        continue-on-error: true
+        env:
+          SIM_ENV: X2_GFX_BACKEND=none X2_INTERP_FORCE=1
+        run: bash ci/sim_run.sh x2ios/build/m1/${{ matrix.guest }}/sim/Payload/${{ matrix.app }}.app ${{ matrix.bundle }} results/sim-${{ matrix.guest }}-interp 240
       - name: build the iPhone IPA (unsigned)
         run: set -o pipefail; python ci/mac_ios.py x2ios/build/m1/${{ matrix.guest }} device ${{ matrix.app }} ${{ matrix.bundle }} x2ios/tests/m1 2>&1 | tee build-device.txt
       - name: publish results to branch r-m1-${{ matrix.guest }}

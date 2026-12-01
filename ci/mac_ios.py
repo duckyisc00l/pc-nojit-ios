@@ -43,7 +43,7 @@ srcs = [*sorted(gen.glob("recomp_*.c")), gen / "guest_image.c", gen / "expected.
         ROOT / "graphics" / "x2_metal.m"]
 extra = os.environ.get("X2_EXTRA_SRCS", "").split()
 srcs += [Path(e).resolve() for e in extra]
-incs = [gen, up / "runtime" / "recomp64_cpu", ROOT / "runtime" / "pcrecomp", ROOT / "runtime" / "include", os_dir,
+incs = [*[Path(e).resolve() for e in os.environ.get("X2_EXTRA_INCS", "").split()], gen, up / "runtime" / "recomp64_cpu", ROOT / "runtime" / "pcrecomp", ROOT / "runtime" / "include", os_dir,
         ROOT / "graphics", ROOT / "audio", host]
 defines = ["X2_M1_NO_MAIN", "X2_PORTABLE_SEG", *os.environ.get("X2_DEFINES", "").split()]
 
