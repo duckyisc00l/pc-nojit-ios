@@ -184,7 +184,7 @@ static uint64_t get(const Ctx *x, const ZydisDecodedOperand *o)
 }
 
 /* immediate or register, sign-extended to `sz` bytes (for imm8 forms of 32/64-bit ops) */
-static uint64_t gets(const Ctx *x, const ZydisDecodedOperand *o, int sz)
+static uint64_t get_sx(const Ctx *x, const ZydisDecodedOperand *o, int sz)
 {
     if (o->type == ZYDIS_OPERAND_TYPE_IMMEDIATE)
         return (o->imm.is_signed ? (uint64_t)o->imm.value.s : o->imm.value.u) & mask(sz);
@@ -401,7 +401,7 @@ static int rmw(Ctx *x, uint64_t (*f)(CPU *, uint64_t, uint64_t, int), int write)
     CPU *c = x->c;
     const ZydisDecodedOperand *d = &x->op[0];
     int sz = osz(d);
-    uint64_t s = x->in->operand_count_visible > 1 ? gets(x, &x->op[1], sz) : 0;
+    uint64_t s = x->in->operand_count_visible > 1 ? get_sx(x, &x->op[1], sz) : 0;
     if (write && (x->in->attributes & ZYDIS_ATTRIB_HAS_LOCK) && d->type == ZYDIS_OPERAND_TYPE_MEMORY) {
         uint64_t a = addr(x, d);
         for (;;) {
@@ -444,7 +444,7 @@ static int step(Ctx *x, uint64_t entry_rsp)
     switch (m) {
     /* ---- moves */
     case ZYDIS_MNEMONIC_MOV:
-        set(x, &op[0], gets(x, &op[1], osz(&op[0])));
+        set(x, &op[0], get_sx(x, &op[1], osz(&op[0])));
         return GO_ON;
     case ZYDIS_MNEMONIC_MOVZX:
         set(x, &op[0], get(x, &op[1]));
@@ -533,7 +533,7 @@ static int step(Ctx *x, uint64_t entry_rsp)
         }
         int sz = osz(&op[0]);
         int64_t a = sx(nvis == 3 ? get(x, &op[1]) : get(x, &op[0]), sz);
-        int64_t b = sx(gets(x, nvis == 3 ? &op[2] : &op[1], sz), sz);
+        int64_t b = sx(get_sx(x, nvis == 3 ? &op[2] : &op[1], sz), sz);
         uint64_t hi, lo = muls64_128(a, b, &hi);
         if (sz == 8) c->cf = c->of = (hi != (((int64_t)lo < 0) ? ~0ull : 0));
         else c->cf = c->of = ((int64_t)lo != sx(lo, sz));
@@ -641,7 +641,7 @@ static int step(Ctx *x, uint64_t entry_rsp)
 
     /* ---- stack */
     case ZYDIS_MNEMONIC_PUSH: {
-        uint64_t v = gets(x, &op[0], 8);
+        uint64_t v = get_sx(x, &op[0], 8);
         if (osz(&op[0]) == 2) { c->rsp -= 2; wr16(c->rsp, (uint16_t)v); }
         else push64(c, v);
         return GO_ON; }
