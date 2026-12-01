@@ -16,6 +16,9 @@ echo "device $UDID"
 xcrun simctl boot "$UDID" 2>/dev/null; xcrun simctl bootstatus "$UDID" -b
 sleep 15
 xcrun simctl install "$UDID" "$APP" 2> "$OUT/install-err.txt" || { { echo "INSTALL FAILED"; cat "$OUT/install-err.txt"; } > "$OUT/sim.md"; cat "$OUT/sim.md"; exit 0; }
+# skip the settings screen; extra variables come from SIM_ENV ("A=1 B=2"), passed with SIMCTL_CHILD_
+export SIMCTL_CHILD_X2_LAUNCHER=0
+for kv in ${SIM_ENV:-}; do export "SIMCTL_CHILD_$kv"; done
 xcrun simctl launch --stdout="$PWD/$OUT/stdout.txt" --stderr="$PWD/$OUT/stderr.txt" "$UDID" "$BID" | tee "$OUT/launch.txt"
 DATA=$(xcrun simctl get_app_container "$UDID" "$BID" data)
 for i in $(seq 1 "$SECS"); do
