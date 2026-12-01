@@ -1,0 +1,30 @@
++ cl /nologo /utf-8 /O2 /LD /MD D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\tests\m1\guest\x2host.c /Fe:x2host.dll
++ cl /nologo /utf-8 /O2 /GS- /Gs1000000 /Zi /Oi /c D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\tests\m1\guest\m1_guest.c
++ link /nologo /NODEFAULTLIB /ENTRY:x2_entry /SUBSYSTEM:CONSOLE /DEBUG /INCREMENTAL:NO /MAP m1_guest.obj x2host.lib /OUT:m1_guest.exe
++ D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\build\m1\a\m1_guest.exe
+int=3dc9c91fe8a9da34
+bits=f64b56f12fafc585
+switch=6bd043befc82bfd6
+indirect=0aaaaaaaa945177e
+fib=0000000000001a6d
+scalar=445241d31723cd03
+packed=48a8ece1547d15cd
+mem=e80f4120255667fe
+callback=5b791f3dd3f194bd
+total=5126c406301b4bfa
+
++ C:\Program Files\LLVM\bin\llvm-pdbutil.exe dump --symbols m1_guest.pdb
++ C:\hostedtoolcache\windows\Python\3.13.17\x64\python.exe D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\build\upstream\pcrecomp\tools\disasm\disasm64.py m1_guest.exe -o disasm64.json --funcs-txt funcs_disasm64.txt
+PDB functions 20, disasm64 19, common 19, missed ['0x1400010f0'], extra []
++ C:\hostedtoolcache\windows\Python\3.13.17\x64\python.exe -X utf8 D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\build\upstream\pcrecomp\tools\lift\generate64.py m1_guest.exe funcs.txt D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\build\m1\a\gen --split 400
+[*] imports              4
+{
+  "image_base": 5368709120,
+  "entry_point": 5368715904,
+  "size_of_image": 24576,
+  "functions": 21,
+  "translation_units": 1,
+  "lift_errors": 0,
+  "recomp_todo_sites": 0,
+  "imports": 4
+}

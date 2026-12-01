@@ -1,0 +1,10 @@
+{
+  "image_base": 5368709120,
+  "entry_point": 5368715904,
+  "size_of_image": 24576,
+  "functions": 21,
+  "translation_units": 1,
+  "lift_errors": 0,
+  "recomp_todo_sites": 0,
+  "imports": 4
+}
