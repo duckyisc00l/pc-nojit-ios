@@ -1,0 +1,36 @@
++ cl /nologo /utf-8 /O2 /LD /MD D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\tests\m1\guest\x2host.c /Fe:x2host.dll
++ cl /nologo /utf-8 /O2 /GS- /Gs1000000 /Zi /Oi /EHsc /d2FH4- /MD /GR- /c D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\tests\m1\guest\m1b_guest.cpp D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\tests\m1\guest\tls_support.c
++ link /nologo /NODEFAULTLIB /ENTRY:x2_entry /SUBSYSTEM:CONSOLE /DEBUG /INCREMENTAL:NO /MAP /INCLUDE:_tls_used m1b_guest.obj tls_support.obj x2host.lib kernel32.lib vcruntime.lib /OUT:m1b_guest.exe
++ D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\build\m1\b\m1b_guest.exe
+tls_cb_attach=0000000000000001
+tls_main=f2774b726170e879
+eh_basic=000000000001421c
+eh_dtor=0000000000000344
+eh_value=0000000000000050
+eh_rethrow=0000000000000269
+thread_atomic=0000000000013880
+thread_exit_codes=00000000009a48ed
+thread_tls=4e6929785fe86d51
+thread_tls=240965d9673f5342
+thread_tls=e3ab70c66f674a55
+thread_tls=44c30765782e4a40
+tls_main_after=a190cbe632444779
+tls_cb_thread_attach=0000000000000004
+tls_cb_thread_detach=0000000000000004
+mp_stale_reads=0000000000000000
+
++ C:\Program Files\LLVM\bin\llvm-pdbutil.exe dump --symbols m1b_guest.pdb
++ C:\hostedtoolcache\windows\Python\3.13.17\x64\python.exe D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\build\upstream\pcrecomp\tools\disasm\disasm64.py m1b_guest.exe -o disasm64.json --funcs-txt funcs_disasm64.txt
+PDB functions 13, disasm64 20, common 10, missed ['0x140001000', '0x140001010', '0x140001260'], extra ['0x14000177d', '0x140001790', '0x1400017d0', '0x1400017f3', '0x140001820', '0x140001843', '0x140001866', '0x140001894', '0x1400018c0', '0x1400018d0']
++ C:\hostedtoolcache\windows\Python\3.13.17\x64\python.exe -X utf8 D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\build\upstream\pcrecomp\tools\lift\generate64.py m1b_guest.exe funcs.txt D:\a\pc-nojit-ios\pc-nojit-ios\x2ios\build\m1\b\gen --split 400
+[*] imports              9
+{
+  "image_base": 5368709120,
+  "entry_point": 5368714480,
+  "size_of_image": 28672,
+  "functions": 29,
+  "translation_units": 1,
+  "lift_errors": 0,
+  "recomp_todo_sites": 0,
+  "imports": 9
+}
