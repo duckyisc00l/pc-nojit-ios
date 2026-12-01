@@ -146,15 +146,19 @@ static void *profile_main(void *unused)
         for (mach_msg_type_number_t i = 0; i < n; i++) {
             thread_t th = list[i];
             if (th != self && thread_suspend(th) == KERN_SUCCESS) {
+                uint64_t stack[HP_DEPTH] = {0};
+#if defined(__arm64__)
                 arm_thread_state64_t st;
                 mach_msg_type_number_t cnt = ARM_THREAD_STATE64_COUNT;
                 kern_return_t kr = thread_get_state(th, ARM_THREAD_STATE64, (thread_state_t)&st, &cnt);
-                uint64_t stack[HP_DEPTH] = {0};
                 if (kr == KERN_SUCCESS) {
                     stack[0] = (uint64_t)arm_thread_state64_get_pc(st) & 0x0000007FFFFFFFFFull;
                     stack[1] = (uint64_t)arm_thread_state64_get_lr(st) & 0x0000007FFFFFFFFFull;
                     walk((uint64_t)arm_thread_state64_get_fp(st), stack + 2, HP_DEPTH - 2);
                 }
+#else
+                kern_return_t kr = KERN_FAILURE;   /* pc-nojit-ios: x86_64 Simulator, no sampling */
+#endif
                 thread_resume(th);
                 if (kr == KERN_SUCCESS) {
                     hp_thread *t = thread_slot(th);
