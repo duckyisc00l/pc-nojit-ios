@@ -836,7 +836,7 @@ static int vector_op(Ctx *x)
     }
 
     XMM *d = dstx(x, &op[0]);
-    XMM s = nvis > 1 ? getx(x, &op[1]) : *d;
+    XMM s = nvis > 1 && op[1].type != ZYDIS_OPERAND_TYPE_IMMEDIATE ? getx(x, &op[1]) : *d;
     XMM a = *d;
     switch (m) {
     /* ---- scalar float */
@@ -1034,12 +1034,8 @@ static ZydisDecoder g_dec;
 static pthread_once_t g_dec_once = PTHREAD_ONCE_INIT;
 static void dec_init(void) { ZydisDecoderInit(&g_dec, ZYDIS_MACHINE_MODE_LONG_64, ZYDIS_STACK_WIDTH_64); }
 
-void x2_interp_run(CPU *c, uint64_t target)
+static void run_from(CPU *c, uint64_t rip, uint64_t entry_rsp)
 {
-    pthread_once(&g_dec_once, dec_init);
-    note_target(target);
-    uint64_t entry_rsp = c->rsp;
-    uint64_t rip = target;
     ZydisDecodedInstruction in;
     ZydisDecodedOperand ops[ZYDIS_MAX_OPERAND_COUNT];
     for (;;) {
@@ -1050,6 +1046,22 @@ void x2_interp_run(CPU *c, uint64_t target)
         if (step(&x, entry_rsp) == GO_RETURN) return;
         rip = c->rip;
     }
+}
+
+void x2_interp_run(CPU *c, uint64_t target)
+{
+    pthread_once(&g_dec_once, dec_init);
+    note_target(target);
+    /* A catch frame, as the lifter's ES3_EH_ENTER gives every function with
+     * try/catch: es3_eh_throw longjmps here with the catch block's
+     * continuation in f.resume and the stack already at the frame. */
+    jmp_buf jb;
+    es3_ehframe_t f;
+    volatile uint64_t entry_rsp = c->rsp, start = target;
+    es3_eh_push(&f, target, &jb);
+    if (setjmp(jb)) start = f.resume;
+    run_from(c, start, entry_rsp);
+    es3_eh_pop(&f);
 }
 
 static void hook(CPU *c, uint64_t target)
