@@ -3,6 +3,10 @@ name: m1-proof
 # built into an iPhone app on a Mac, and run in the iPhone Simulator. No JIT anywhere.
 on:
   workflow_dispatch:
+    inputs:
+      mac:
+        description: "also build and run on a Mac (yes/no)"
+        default: "yes"
 permissions:
   contents: write
 concurrency:
@@ -43,9 +47,18 @@ jobs:
         with:
           name: winlog-${{ matrix.guest }}
           path: results/
+      - name: publish lifted C to branch r-lift-${{ matrix.guest }} (for Linux interpreter tests)
+        shell: bash
+        run: |
+          mkdir -p pub && cp -r x2ios/build/m1/${{ matrix.guest }}/gen x2ios/build/m1/${{ matrix.guest }}/expected.txt results pub/
+          cp x2ios/build/m1/${{ matrix.guest }}/*.exe pub/ 2>/dev/null || true
+          cd pub && git init -q -b r && git add -A
+          git -c user.name=ci -c user.email=ci@local commit -qm "lift ${{ matrix.guest }} run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" r:r-lift-${{ matrix.guest }}
 
   ios:
     needs: lift
+    if: inputs.mac != 'no'
     # Apple-chip Macs were too busy (jobs cancelled with no runner); Intel Macs build iPhone apps too.
     runs-on: macos-15-intel
     timeout-minutes: 60
